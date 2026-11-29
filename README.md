@@ -9,6 +9,7 @@ The page uses a sample photographer identity and sample portfolio copy. Replace 
 ## Features
 
 - Responsive layout with a mobile navigation menu
+- Auto-rotating landing-page image slideshow with selectable image controls
 - Photography gallery with Landscape, Portrait, Urban, and Wildlife filters
 - Full-size image lightbox with captions, previous/next controls, and keyboard navigation
 - Journal cards that open full articles in a reader modal
@@ -99,6 +100,8 @@ You can also update the `mailto:` links and the visible email address. The brows
 Use `styles.css` to change colors, type, spacing, image presentation, and breakpoints. The file begins with CSS custom properties in `:root` for the main theme values. A dark palette is applied through `prefers-color-scheme: dark`; responsive layouts are defined with media queries.
 
 The project loads Google Fonts from an external service. An internet connection is needed to load those fonts; system fallbacks are included for offline use.
+
+The landing-page slideshow changes images every five seconds. Visitors can also select an image using the controls over the lower-right corner of the hero image.
 
 ## How the interactions work
 

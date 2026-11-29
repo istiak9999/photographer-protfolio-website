@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/images/hero.jpg">
+  <link rel="preload" as="image" href="assets/images/alpine.jpg">
   <link rel="stylesheet" href="styles.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -60,8 +60,19 @@
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero-bg">
-        <img src="assets/images/hero.jpg" alt="" fetchpriority="high">
-        <div class="hero-overlay"></div>
+        <img class="hero-slide is-active" src="assets/images/alpine.jpg" alt="" aria-hidden="true" fetchpriority="high">
+        <img class="hero-slide" src="assets/images/forest.jpg" alt="" aria-hidden="true" loading="eager">
+        <img class="hero-slide" src="assets/images/dust-gold.jpg" alt="" aria-hidden="true" loading="eager">
+        <img class="hero-slide" src="assets/images/salt-wind.jpg" alt="" aria-hidden="true" loading="eager">
+        <img class="hero-slide" src="assets/images/interlude.jpg" alt="" aria-hidden="true" loading="eager">
+        <div class="hero-overlay" aria-hidden="true"></div>
+        <div class="hero-dots" role="group" aria-label="Choose hero image">
+          <button class="hero-dot is-active" type="button" aria-label="Show alpine image" aria-current="true"></button>
+          <button class="hero-dot" type="button" aria-label="Show forest image"></button>
+          <button class="hero-dot" type="button" aria-label="Show mountain sunset image"></button>
+          <button class="hero-dot" type="button" aria-label="Show sea sunset image"></button>
+          <button class="hero-dot" type="button" aria-label="Show desert mountain image"></button>
+        </div>
       </div>
       
       <div class="hero-content">

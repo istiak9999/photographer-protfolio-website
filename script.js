@@ -307,27 +307,69 @@
   }
 
   /* ========================================================================
-     09. Subtle hero parallax
+     09. Hero slideshow and parallax
      ======================================================================== */
   const hero = document.querySelector(".hero");
-  const heroImage = hero?.querySelector(".hero-bg img");
-  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  if (hero && heroImage && canHover && !prefersReducedMotion) {
-    let pointerFrame = null;
-    hero.addEventListener("pointermove", event => {
-      if (pointerFrame) cancelAnimationFrame(pointerFrame);
-      pointerFrame = requestAnimationFrame(() => {
-        const bounds = hero.getBoundingClientRect();
-        const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * -8;
-        const y = ((event.clientY - bounds.top) / bounds.height - 0.5) * -8;
-        heroImage.style.setProperty("--hero-x", `${x}px`);
-        heroImage.style.setProperty("--hero-y", `${y}px`);
+  const heroSlides = hero ? [...hero.querySelectorAll(".hero-slide")] : [];
+  const heroDots = hero ? [...hero.querySelectorAll(".hero-dot")] : [];
+  let heroIndex = 0;
+  let heroTimer = null;
+
+  const showHeroSlide = (index) => {
+    if (!heroSlides.length) return;
+    heroIndex = (index + heroSlides.length) % heroSlides.length;
+    heroSlides.forEach((slide, slideIndex) => {
+      slide.classList.toggle("is-active", slideIndex === heroIndex);
+    });
+    heroDots.forEach((dot, dotIndex) => {
+      const active = dotIndex === heroIndex;
+      dot.classList.toggle("is-active", active);
+      dot.setAttribute("aria-current", active ? "true" : "false");
+    });
+  };
+
+  const startHeroSlideshow = () => {
+    if (prefersReducedMotion || heroSlides.length < 2 || document.hidden) return;
+    clearInterval(heroTimer);
+    heroTimer = setInterval(() => showHeroSlide(heroIndex + 1), 5000);
+  };
+
+  heroDots.forEach((dot, dotIndex) => {
+    dot.addEventListener("click", () => {
+      showHeroSlide(dotIndex);
+      startHeroSlideshow();
+    });
+  });
+
+  if (hero && heroSlides.length) {
+    showHeroSlide(0);
+    startHeroSlideshow();
+
+    hero.addEventListener("mouseenter", () => clearInterval(heroTimer));
+    hero.addEventListener("mouseleave", startHeroSlideshow);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) clearInterval(heroTimer);
+      else startHeroSlideshow();
+    });
+
+    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (canHover && !prefersReducedMotion) {
+      let pointerFrame = null;
+      hero.addEventListener("pointermove", event => {
+        if (pointerFrame) cancelAnimationFrame(pointerFrame);
+        pointerFrame = requestAnimationFrame(() => {
+          const bounds = hero.getBoundingClientRect();
+          const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * -8;
+          const y = ((event.clientY - bounds.top) / bounds.height - 0.5) * -8;
+          heroSlides[heroIndex].style.setProperty("--hero-x", `${x}px`);
+          heroSlides[heroIndex].style.setProperty("--hero-y", `${y}px`);
+        });
       });
-    });
-    hero.addEventListener("pointerleave", () => {
-      heroImage.style.setProperty("--hero-x", "0px");
-      heroImage.style.setProperty("--hero-y", "0px");
-    });
+      hero.addEventListener("pointerleave", () => {
+        heroSlides[heroIndex].style.setProperty("--hero-x", "0px");
+        heroSlides[heroIndex].style.setProperty("--hero-y", "0px");
+      });
+    }
   }
 
   /* ==========================================================================
