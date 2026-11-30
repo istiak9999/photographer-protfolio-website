@@ -95,8 +95,8 @@
   /* ── 3. LIKE LOGIC ──────────────────────────────────────────────────────── */
   function toggleLike(id, fromDoubleTap = false) {
     const card    = document.querySelector(`.work-card[data-id="${id}"]`);
-    const btn     = card ? card.querySelector(".like-btn") : null;
-    if (!card || !btn) return;
+    const buttons = [...document.querySelectorAll(`.like-btn[data-id="${id}"]`)];
+    if (!card || buttons.length === 0) return;
 
     let liked = store.get(`like_${id}`, false);
     let count = store.get(`likes_${id}`, 0);
@@ -108,15 +108,16 @@
     store.set(`like_${id}`, liked);
     store.set(`likes_${id}`, count);
 
-    btn.classList.toggle("is-liked", liked);
-    btn.setAttribute("aria-label", liked ? "Unlike photo" : "Like photo");
-    btn.querySelector(".like-icon").innerHTML = liked ? SVG_HEART_FULL : SVG_HEART_EMPTY;
-    btn.querySelector(".like-count").textContent = count;
-
-    if (liked) {
-      btn.classList.add("like-pop");
-      setTimeout(() => btn.classList.remove("like-pop"), 400);
-    }
+    buttons.forEach(btn => {
+      btn.classList.toggle("is-liked", liked);
+      btn.setAttribute("aria-label", liked ? "Unlike photo" : "Like photo");
+      btn.querySelector(".like-icon").innerHTML = liked ? SVG_HEART_FULL : SVG_HEART_EMPTY;
+      btn.querySelector(".like-count").textContent = count;
+      if (liked) {
+        btn.classList.add("like-pop");
+        setTimeout(() => btn.classList.remove("like-pop"), 400);
+      }
+    });
   }
 
   /* ── 4. DOUBLE-TAP DETECTION ────────────────────────────────────────────── */
@@ -299,8 +300,8 @@
       renderComments(activeId);
 
       /* Update badge */
-      const badge = document.querySelector(`.work-card[data-id="${activeId}"] .comment-count`);
-      if (badge) badge.textContent = comments.length;
+      document.querySelectorAll(`.comment-btn[data-id="${activeId}"] .comment-count`)
+        .forEach(badge => { badge.textContent = comments.length; });
 
       /* Send animation */
       sendBtn.classList.add("send-pop");

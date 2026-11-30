@@ -95,6 +95,8 @@
   const lightboxNext = document.querySelector(".lightbox-next");
   const lightboxCounter = document.querySelector("#lightbox-counter");
   const lightboxOverlay = document.querySelector(".lightbox-overlay");
+  const lightboxLike = lightbox.querySelector(".like-btn");
+  const lightboxComment = lightbox.querySelector(".comment-btn");
 
   let visibleCards = [];
   let currentIndex = 0;
@@ -110,6 +112,8 @@
     const title = card.querySelector(".work-title")?.textContent || "";
     const cat = card.querySelector(".work-cat")?.textContent || "";
     const loc = card.querySelector(".work-location")?.textContent || "";
+    const likeSource = card.querySelector(".like-btn");
+    const commentSource = card.querySelector(".comment-btn");
     
     lightbox.classList.add("is-loading");
     lightboxImg.src = src;
@@ -119,6 +123,13 @@
     lightboxCounter.textContent = `${String(currentIndex + 1).padStart(2, "0")} / ${String(visibleCards.length).padStart(2, "0")}`;
     lightboxPrev.hidden = visibleCards.length < 2;
     lightboxNext.hidden = visibleCards.length < 2;
+    lightboxLike.dataset.id = card.dataset.id;
+    lightboxLike.classList.toggle("is-liked", likeSource?.classList.contains("is-liked") || false);
+    lightboxLike.setAttribute("aria-label", likeSource?.getAttribute("aria-label") || "Like photo");
+    lightboxLike.querySelector(".like-icon").innerHTML = likeSource?.querySelector(".like-icon")?.innerHTML || "";
+    lightboxLike.querySelector(".like-count").textContent = likeSource?.querySelector(".like-count")?.textContent || "0";
+    lightboxComment.dataset.id = card.dataset.id;
+    lightboxComment.querySelector(".comment-count").textContent = commentSource?.querySelector(".comment-count")?.textContent || "";
     
     const done = () => lightbox.classList.remove("is-loading");
     lightboxImg.onload = done;
