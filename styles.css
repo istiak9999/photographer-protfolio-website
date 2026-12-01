@@ -871,6 +871,66 @@ section { padding: var(--space-4xl) var(--pad); }
 .about .stat-label { font-size: 0.875rem; }
 
 /* ==========================================================================
+   Client Reviews
+   ========================================================================== */
+.reviews { background: var(--bg-elevated); }
+
+.reviews-grid {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+}
+
+@media (min-width: 768px) {
+  .reviews-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.review-card {
+  margin: 0;
+  padding: var(--space-lg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--card-bg);
+  display: flex;
+  flex-direction: column;
+}
+
+.review-rating {
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  font-size: 0.75rem;
+}
+
+.review-quote {
+  margin: var(--space-lg) 0 var(--space-xl);
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.5vw, 1.6rem);
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.review-author {
+  margin-top: auto;
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+}
+
+.review-name {
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.review-type {
+  color: var(--fg-muted);
+  font-size: 0.75rem;
+}
+
+/* ==========================================================================
    Journal
    ========================================================================== */
 .journal { background: var(--bg); }
@@ -1500,6 +1560,26 @@ section { padding: clamp(5rem, 10vw, 9rem) var(--pad); }
 .about-stats { gap: 1rem; }
 .about .stat-num { font-size: 2.25rem; }
 .about .stat-label { color: var(--fg-muted); font-size: .62rem; }
+
+.reviews { background: #b9c5d2; }
+.reviews-grid { max-width: var(--max-w); gap: 1.3rem; }
+.review-card {
+  border-radius: 2px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: rgba(202,212,226,.72);
+  border-color: var(--line);
+  min-height: 300px;
+}
+.review-rating { color: var(--accent); font-size: .68rem; }
+.review-quote {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  line-height: 1.35;
+  letter-spacing: -.015em;
+}
+.review-author { padding-top: 1rem; }
+.review-name { font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; }
+.review-type { margin-top: .15rem; font-size: .68rem; }
 
 .journal { background: var(--bg); }
 .journal .section-header { grid-template-columns: minmax(160px, .65fr) 2fr; }
