@@ -3,20 +3,19 @@
    ========================================================================== */
 
 :root {
-  /* Colors — Van Gogh Bold Pastel Palette */
-  /* Inspired by: Starry Night, Sunflowers, Wheat Field, Irises */
-  --bg: #bec9d8;             /* dusty periwinkle — Starry Night sky */
-  --bg-elevated: #cad4e2;    /* soft cornflower blue */
-  --fg: #141c2d;             /* deep midnight ink */
-  --fg-soft: #2d3c58;        /* dark navy prose */
-  --fg-muted: #5a6e8a;       /* muted cobalt */
-  --accent: #c8911a;         /* sunflower gold */
-  --accent-hover: #a67414;   /* deep amber gold */
-  --line: #9eb0c4;           /* periwinkle border */
-  --line-strong: #7a96b2;    /* stronger blue border */
-  --card-bg: #cad4e2;        /* cornflower card */
-  --overlay: rgba(20, 28, 45, 0.42);
-  --overlay-strong: rgba(20, 28, 45, 0.72);
+  /* Colors — SchemeColor Blue and Yellow Palette */
+  --bg: #E7E6DD;             /* Vintage White */
+  --bg-elevated: #F2F1EA;    /* lightened Vintage White */
+  --fg: #0F2043;             /* American Earth / deep navy */
+  --fg-soft: #162F65;        /* Royal Navy Blue */
+  --fg-muted: #3361AC;       /* Light Cobalt Blue */
+  --accent: #E8AF30;         /* Buttercup */
+  --accent-hover: #E8C766;   /* Pastel Deep Gold */
+  --line: #C8C8BD;           /* muted Vintage White */
+  --line-strong: #3361AC;    /* Light Cobalt Blue */
+  --card-bg: #F2F1EA;
+  --overlay: rgba(15, 32, 67, 0.42);
+  --overlay-strong: rgba(15, 32, 67, 0.72);
   
   /* Typography */
   --font-display: "Cormorant Garamond", Georgia, serif;
@@ -66,19 +65,19 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    /* Dark mode: deep Starry Night night — rich indigo/midnight blue */
-    --bg: #0e1525;             /* deep midnight indigo */
-    --bg-elevated: #162035;    /* dark cobalt navy */
-    --fg: #d8e8f0;             /* pale sky blue-white */
-    --fg-soft: #90aac0;        /* soft periwinkle */
-    --fg-muted: #5a7898;       /* muted cobalt */
-    --accent: #d4a030;         /* richer sunflower gold */
-    --accent-hover: #b88020;   /* deep amber */
-    --line: #1e3050;           /* dark navy border */
-    --line-strong: #2a4068;    /* stronger navy border */
-    --card-bg: #162035;
-    --overlay: rgba(8, 12, 22, 0.52);
-    --overlay-strong: rgba(8, 12, 22, 0.8);
+    /* Dark mode — Royal Navy with Buttercup highlights */
+    --bg: #0F2043;             /* American Earth */
+    --bg-elevated: #162F65;    /* Royal Navy Blue */
+    --fg: #F2F1EA;             /* light Vintage White */
+    --fg-soft: #E7E6DD;        /* Vintage White */
+    --fg-muted: #C0C8DC;       /* muted cobalt */
+    --accent: #E8AF30;         /* Buttercup */
+    --accent-hover: #E8C766;   /* Pastel Deep Gold */
+    --line: #3361AC;           /* Light Cobalt Blue */
+    --line-strong: #E8C766;    /* Pastel Deep Gold */
+    --card-bg: #162F65;
+    --overlay: rgba(15, 32, 67, 0.52);
+    --overlay-strong: rgba(15, 32, 67, 0.82);
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
     --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
     --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
@@ -3783,86 +3782,150 @@ section { padding-block: clamp(4.5rem, 8vw, 7.5rem); }
 .gear-filter-btn.is-active,
 .gear-preset-btn.is-active {
   color: var(--fg);
-  border-color: rgba(168, 84, 61, .65);
-  background: linear-gradient(135deg, rgba(233, 194, 180, .7), rgba(255, 255, 255, .42));
-  box-shadow: 0 6px 18px rgba(38, 38, 34, .1), inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 0 0 1px rgba(168, 84, 61, .2);
+  border-color: rgba(51, 97, 172, .65);
+  background: linear-gradient(135deg, rgba(232, 199, 102, .78), rgba(242, 241, 234, .48));
+  box-shadow: 0 6px 18px rgba(15, 32, 67, .1), inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 0 0 1px rgba(51, 97, 172, .22);
 }
 .filter-btn:hover,
 .gear-filter-btn:hover,
 .gear-preset-btn:hover {
-  border-color: rgba(168, 84, 61, .65);
+  border-color: rgba(51, 97, 172, .65);
   box-shadow: 0 7px 18px rgba(38, 38, 34, .12), inset 0 1px 0 rgba(255, 255, 255, .95);
   transform: translateY(-1px);
 }
 
-/* Modern editorial palette: warm ivory, charcoal, and terracotta. */
+/* Modern editorial palette: blue and yellow from the selected SchemeColor palette. */
 :root {
   color-scheme: light;
-  --bg: #f4f1ec;
-  --bg-elevated: #ebe7e0;
-  --fg: #262622;
-  --fg-soft: #57564f;
-  --fg-muted: #817e75;
-  --accent: #a8543d;
-  --accent-hover: #88412f;
-  --line: #ddd8cf;
-  --line-strong: #c6bfb3;
-  --card-bg: #fbf9f5;
-  --overlay: rgba(30, 29, 26, .44);
-  --overlay-strong: rgba(30, 29, 26, .78);
-  --glass-surface: rgba(251, 249, 245, .76);
-  --glass-surface-strong: rgba(251, 249, 245, .9);
+  --bg: #E7E6DD;
+  --bg-elevated: #F2F1EA;
+  --fg: #0F2043;
+  --fg-soft: #162F65;
+  --fg-muted: #3361AC;
+  --accent: #E8AF30;
+  --accent-hover: #E8C766;
+  --line: #C8C8BD;
+  --line-strong: #3361AC;
+  --card-bg: #F2F1EA;
+  --overlay: rgba(15, 32, 67, .44);
+  --overlay-strong: rgba(15, 32, 67, .78);
+  --glass-surface: rgba(242, 241, 234, .76);
+  --glass-surface-strong: rgba(242, 241, 234, .9);
   --glass-edge: rgba(255, 255, 255, .74);
-  --glass-shadow: 0 16px 42px rgba(38, 38, 34, .08), inset 0 1px 0 rgba(255, 255, 255, .72);
+  --glass-shadow: 0 16px 42px rgba(15, 32, 67, .10), inset 0 1px 0 rgba(255, 255, 255, .72);
 }
 
 body { background: var(--bg); color: var(--fg); }
-.site-header.scrolled { background: rgba(244, 241, 236, .88); }
-.brand-mark { background: var(--accent); color: #fffaf5; }
-.hero-overlay {
-  background: linear-gradient(90deg, rgba(30, 29, 26, .7), rgba(30, 29, 26, .2) 78%),
-              linear-gradient(0deg, rgba(30, 29, 26, .42), transparent 58%);
+.site-header.scrolled {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
-.hero-title .title-line--accent { color: #e9c2b4; }
-.btn-primary { background: #a8543d; color: #fffaf5; }
-.btn-primary:hover { background: #88412f; }
+.brand-mark { background: var(--accent); color: #0F2043; }
+.hero-overlay {
+  background: linear-gradient(90deg, rgba(15, 32, 67, .72), rgba(15, 32, 67, .18) 78%),
+              linear-gradient(0deg, rgba(15, 32, 67, .44), transparent 58%);
+}
+.hero-title .title-line--accent { color: #E8C766; }
+.btn-primary { background: var(--accent); color: #0F2043; }
+.btn-primary:hover { background: var(--accent-hover); }
 .filter-btn.is-active,
 .gear-filter-btn.is-active,
 .gear-preset-btn.is-active { color: var(--fg); }
-.about, .gear-hero { background: #ebe7e0; }
-.contact { background: #e9e2da; }
+.about, .gear-hero { background: #F2F1EA; }
+.contact { background: #E7E6DD; }
 .journal-card, .gear-card { background: var(--card-bg); }
-.site-footer { background: #292a27; color: #f4f1ec; }
-.site-footer a:hover { color: #e9c2b4; }
-.mobile-menu { background: rgba(235, 231, 224, .96); }
+.site-footer { background: #0F2043; color: #E7E6DD; }
+.site-footer a:hover { color: #E8C766; }
+.mobile-menu { background: rgba(231, 230, 221, .96); }
+.mobile-menu[aria-hidden="true"] { pointer-events: none; }
+.mobile-menu[aria-hidden="false"] { pointer-events: auto; }
+.mobile-menu.is-open .menu-inner {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100%;
+}
+.menu-nav a { color: #0F2043; }
+.menu-nav a span,
+.menu-footer p { color: #3361AC; }
+.menu-footer a { color: #0F2043; }
 .hero .btn-primary,
 .hero .btn-primary:hover,
 .hero .btn-secondary,
-.hero .btn-secondary:hover { color: #fffaf5; }
+.hero .btn-secondary:hover { color: #FFFFFF; }
 
-/* Keep page navigation distinct and readable over both the hero and page body. */
+/* High-contrast button and navigation colors */
+.btn-primary {
+  color: #FFFFFF;
+  background: #E8AF30;
+  border: 1px solid #E8AF30;
+}
+.btn-primary:hover {
+  color: #FFFFFF;
+  background: #E8C766;
+  border-color: #E8C766;
+}
+.btn-secondary {
+  color: #F2F1EA;
+  background: #162F65;
+  border: 1px solid #162F65;
+}
+.btn-secondary:hover {
+  color: #FFFFFF;
+  background: #3361AC;
+  border-color: #162F65;
+}
+
+.hero .btn-primary,
+.hero .btn-secondary {
+  color: #FFFFFF;
+  background: transparent;
+  border-color: rgba(255, 255, 255, .85);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.hero .btn-primary:hover,
+.hero .btn-secondary:hover {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, .14);
+  border-color: #FFFFFF;
+}
+
 .primary-nav a {
   padding: .65rem 1rem;
-  color: #fff;
-  background: #111;
-  border: 1px solid #111;
+  color: #F2F1EA;
+  background: #162F65;
+  border: 1px solid #162F65;
   border-radius: var(--radius-full);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, .24);
+  box-shadow: 0 4px 14px rgba(15, 32, 67, .24);
 }
 .primary-nav a:hover,
 .primary-nav a:focus-visible {
-  color: #111;
-  background: #fff;
-  border-color: #111;
+  color: #0F2043;
+  background: #E8C766;
+  border-color: #E8AF30;
 }
+.primary-nav a::after { background: #E8AF30; }
+
 .menu-toggle,
 .menu-toggle:hover,
 .menu-toggle:focus-visible {
-  color: #fff;
-  background: #111;
-  border-color: #111;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, .24);
+  color: #F2F1EA;
+  background: #162F65;
+  border-color: #162F65;
+  box-shadow: 0 4px 14px rgba(15, 32, 67, .24);
 }
 .menu-toggle:hover,
-.menu-toggle:focus-visible { color: #111; background: #fff; border-color: #111; }
-.menu-toggle span { background: #fff; }
+.menu-toggle:focus-visible { color: #0F2043; background: #E8C766; border-color: #E8AF30; }
+.menu-toggle span { background: #F2F1EA; }
+.menu-toggle:hover span,
+.menu-toggle:focus-visible span { background: #0F2043; }
+
+@media (min-width: 901px) {
+  .mobile-menu { display: none; }
+}
