@@ -3,6 +3,7 @@
   const header = document.querySelector(".site-header");
   const menuToggle = document.querySelector(".menu-toggle");
   const mobileMenu = document.querySelector("#mobile-menu");
+  const mobileTabbar = document.querySelector(".mobile-tabbar");
   const main = document.querySelector("main");
   const footer = document.querySelector(".site-footer");
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -29,6 +30,7 @@
     mobileMenu.classList.toggle("is-open", open);
     mobileMenu.setAttribute("aria-hidden", String(!open));
     mobileMenu.inert = !open;
+    mobileTabbar.inert = open;
     if (main) main.inert = open;
     if (footer) footer.inert = open;
     if (open) {
@@ -43,7 +45,42 @@
   window.addEventListener("resize", () => { if (window.innerWidth > 900 && menuOpen) setMenu(false, false); });
 
   /* ==========================================================================
-     03. Reveal on Scroll
+     03. Mobile Quick Navigation
+     ========================================================================== */
+  const mobileTabs = [...document.querySelectorAll(".mobile-tab")];
+  const tabSections = mobileTabs
+    .map(tab => document.querySelector(tab.getAttribute("href")))
+    .filter(Boolean);
+
+  const setActiveTab = (section) => {
+    mobileTabs.forEach(tab => {
+      const active = tab.getAttribute("href") === `#${section.id}`;
+      tab.classList.toggle("is-active", active);
+      if (active) tab.setAttribute("aria-current", "location");
+      else tab.removeAttribute("aria-current");
+    });
+  };
+
+  if ("IntersectionObserver" in window && mobileTabs.length) {
+    const tabObserver = new IntersectionObserver(entries => {
+      const visibleSections = entries.filter(entry => entry.isIntersecting);
+      if (!visibleSections.length) return;
+      const activeSection = visibleSections.reduce((closest, entry) =>
+        Math.abs(entry.boundingClientRect.top) < Math.abs(closest.boundingClientRect.top) ? entry : closest
+      );
+      setActiveTab(activeSection.target);
+    }, { rootMargin: "-18% 0px -65% 0px", threshold: 0 });
+    tabSections.forEach(section => tabObserver.observe(section));
+  }
+
+  mobileTabs.forEach(tab => tab.addEventListener("click", () => {
+    const section = document.querySelector(tab.getAttribute("href"));
+    if (section) setActiveTab(section);
+    if (menuOpen) setMenu(false, false);
+  }));
+
+  /* ==========================================================================
+     04. Reveal on Scroll
      ========================================================================== */
   const revealElements = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
