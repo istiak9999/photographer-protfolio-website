@@ -482,49 +482,311 @@
   }
 
   /* ══════════════════════════════════════════════════════════════════════════
-     5. MAGNETIC TILT CARDS
-     Work & journal cards tilt in 3D perspective toward the mouse with sheen
+     5. MAGNETIC TILT CARDS + 2D SPECULAR GLASS SHEEN
+     Work, journal, gear & review cards tilt subtly with a 2D light sheen
   ══════════════════════════════════════════════════════════════════════════ */
   function initMagneticCards() {
-    if (window.matchMedia("(hover: none)").matches) return;
+    if (reduced || window.matchMedia("(hover: none)").matches) return;
 
-    const cards = document.querySelectorAll(".work-card, .journal-card");
+    const cards = document.querySelectorAll(".work-card, .journal-card, .gear-card, .review-card");
 
     cards.forEach(card => {
       let raf;
+      let resetTimer;
+      const isWideCard = card.classList.contains("gear-card") || card.classList.contains("review-card");
+      const maxTiltX = isWideCard ? 4 : 6.5;
+      const maxTiltY = isWideCard ? 3.5 : 5;
 
       card.addEventListener("mousemove", e => {
+        if (card.classList.contains("is-dimmed")) return;
+        clearTimeout(resetTimer);
         const rect = card.getBoundingClientRect();
-        const cx = rect.left + rect.width  / 2;
-        const cy = rect.top  + rect.height / 2;
-        const dx = (e.clientX - cx) / (rect.width  / 2);
-        const dy = (e.clientY - cy) / (rect.height / 2);
+        if (!rect.width || !rect.height) return;
+
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = Math.max(-1, Math.min(1, (e.clientX - cx) / (rect.width / 2)));
+        const dy = Math.max(-1, Math.min(1, (e.clientY - cy) / (rect.height / 2)));
+
+        const pctX = `${((dx + 1) / 2) * 100}%`;
+        const pctY = `${((dy + 1) / 2) * 100}%`;
 
         cancelAnimationFrame(raf);
         raf = requestAnimationFrame(() => {
-          card.style.transform = `
-            perspective(750px)
-            rotateY(${dx * 7}deg)
-            rotateX(${-dy * 5.5}deg)
-            translateZ(6px)
-          `;
           card.style.transition = "transform 0.08s linear";
-
-          const pct = `${((dx + 1) / 2) * 100}%`;
-          card.style.setProperty("--shimmer-x", pct);
+          card.style.transform = `perspective(820px) rotateY(${dx * maxTiltX}deg) rotateX(${-dy * maxTiltY}deg) translateZ(5px)`;
+          card.style.setProperty("--shimmer-x", pctX);
+          card.style.setProperty("--shimmer-y", pctY);
         });
       });
 
       card.addEventListener("mouseleave", () => {
         cancelAnimationFrame(raf);
-        card.style.transition = "transform 0.5s cubic-bezier(0.34,1.56,0.64,1)";
-        card.style.transform  = "perspective(750px) rotateY(0deg) rotateX(0deg) translateZ(0px)";
+        card.style.transition = "transform 0.52s cubic-bezier(0.34, 1.38, 0.64, 1)";
+        card.style.transform = "perspective(820px) rotateY(0deg) rotateX(0deg) translateZ(0px)";
+        resetTimer = setTimeout(() => {
+          card.style.transform = "";
+          card.style.transition = "";
+        }, 530);
       });
     });
   }
 
   /* ══════════════════════════════════════════════════════════════════════════
-     6. OPTICAL SHUTTER CLICK PULSE (NO SPLATTER DOTS)
+     6. MAGNETIC TACTILE CONTROLS
+     Subtle cursor attraction and spring settle on primary buttons & icons
+  ══════════════════════════════════════════════════════════════════════════ */
+  function initMagneticControls() {
+    if (reduced || window.matchMedia("(hover: none) or (pointer: coarse)").matches) return;
+
+    const controls = document.querySelectorAll(
+      ".btn, .brand-mark, .lightbox-close, .gear-modal-close, .contact-email"
+    );
+
+    controls.forEach(el => {
+      let raf;
+      let resetTimer;
+      const strength = el.classList.contains("brand-mark") || el.classList.contains("lightbox-close") || el.classList.contains("gear-modal-close") ? 0.28 : 0.16;
+
+      el.addEventListener("mousemove", e => {
+        clearTimeout(resetTimer);
+        const rect = el.getBoundingClientRect();
+        const tx = Math.max(-7, Math.min(7, (e.clientX - (rect.left + rect.width / 2)) * strength));
+        const ty = Math.max(-6, Math.min(6, (e.clientY - (rect.top + rect.height / 2)) * strength));
+
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          el.style.transition = "transform 110ms cubic-bezier(0.22, 1, 0.36, 1)";
+          el.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0)`;
+        });
+      });
+
+      el.addEventListener("mouseleave", () => {
+        cancelAnimationFrame(raf);
+        el.style.transition = "transform 460ms cubic-bezier(0.34, 1.48, 0.64, 1)";
+        el.style.transform = "translate3d(0px, 0px, 0)";
+        resetTimer = setTimeout(() => {
+          el.style.transform = "";
+          el.style.transition = "";
+        }, 470);
+      });
+    });
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════════
+     7. SCROLL-LINKED DEPTH PARALLAX ENGINE
+     Smooth lerped parallax for hero exit, interlude & portrait depth
+  ══════════════════════════════════════════════════════════════════════════ */
+  function initScrollParallax() {
+    if (reduced) return;
+
+    const hero = document.querySelector(".hero");
+    const heroContent = document.querySelector(".hero-content");
+    const interlude = document.querySelector(".interlude");
+    const interludeImg = document.querySelector(".interlude-bg img");
+    const interludeContent = document.querySelector(".interlude-content");
+    const aboutImg = document.querySelector(".about-image img");
+
+    if (!heroContent && !interlude && !aboutImg) return;
+
+    let currentY = window.scrollY;
+    let targetY = window.scrollY;
+    let raf = null;
+
+    const applyParallax = (scrollY) => {
+      const vh = window.innerHeight || 800;
+
+      if (hero && heroContent) {
+        const heroH = Math.max(hero.offsetHeight, 1);
+        const progress = Math.max(0, Math.min(1, scrollY / (heroH * 0.85)));
+        heroContent.style.setProperty("--hero-scroll-y", `${(-progress * 34).toFixed(2)}px`);
+        heroContent.style.setProperty("--hero-scroll-opacity", (1 - progress * 0.68).toFixed(3));
+      }
+
+      if (interlude && interludeImg) {
+        const rect = interlude.getBoundingClientRect();
+        if (rect.bottom > -120 && rect.top < vh + 120) {
+          const centerDelta = ((rect.top + rect.height / 2) - vh / 2) / (vh + rect.height);
+          const bgShift = Math.max(-34, Math.min(34, centerDelta * -75));
+          const txtShift = Math.max(-16, Math.min(16, centerDelta * 36));
+          const scale = 1 - Math.min(0.035, Math.abs(centerDelta) * 0.045);
+
+          interludeImg.style.setProperty("--parallax-y", `${bgShift.toFixed(2)}px`);
+          if (interludeContent) {
+            interludeContent.style.setProperty("--parallax-content-y", `${txtShift.toFixed(2)}px`);
+            interludeContent.style.setProperty("--parallax-scale", scale.toFixed(4));
+          }
+        }
+      }
+
+      if (aboutImg) {
+        const aboutBox = aboutImg.closest(".about-image");
+        if (aboutBox) {
+          const rect = aboutBox.getBoundingClientRect();
+          if (rect.bottom > -100 && rect.top < vh + 100) {
+            const centerDelta = ((rect.top + rect.height / 2) - vh / 2) / (vh + rect.height);
+            const imgShift = Math.max(-22, Math.min(22, centerDelta * -52));
+            aboutImg.style.setProperty("--parallax-y", `${imgShift.toFixed(2)}px`);
+          }
+        }
+      }
+    };
+
+    const tick = () => {
+      currentY += (targetY - currentY) * 0.14;
+      applyParallax(currentY);
+      if (Math.abs(targetY - currentY) > 0.35) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        currentY = targetY;
+        applyParallax(currentY);
+        raf = null;
+      }
+    };
+
+    const requestTick = () => {
+      targetY = window.scrollY;
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+
+    applyParallax(window.scrollY);
+    window.addEventListener("scroll", requestTick, { passive: true });
+    window.addEventListener("resize", requestTick, { passive: true });
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════════
+     8. SHARED LAYOUT MOTION SUITE (SLIDING PILLS + FLIP GRID TRANSITIONS)
+  ══════════════════════════════════════════════════════════════════════════ */
+  function syncSlidingPill(container, activeBtn, instant = false) {
+    if (!container || !activeBtn) return;
+
+    let pill = container.querySelector(":scope > .motion-pill");
+    if (!pill) {
+      pill = document.createElement("span");
+      pill.className = "motion-pill";
+      pill.setAttribute("aria-hidden", "true");
+      container.classList.add("has-motion-pill");
+      container.insertBefore(pill, container.firstChild);
+      instant = true;
+    }
+
+    if (instant) container.classList.add("is-instant");
+
+    const x = activeBtn.offsetLeft;
+    const y = activeBtn.offsetTop;
+    const w = activeBtn.offsetWidth;
+    const h = activeBtn.offsetHeight;
+
+    if (w > 0 && h > 0) {
+      pill.style.width = `${w}px`;
+      pill.style.height = `${h}px`;
+      pill.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      pill.style.opacity = "1";
+    }
+
+    if (instant) {
+      void pill.offsetWidth;
+      container.classList.remove("is-instant");
+    }
+  }
+
+  function initSlidingPills() {
+    const groups = [
+      { container: ".filters", active: ".filter-btn.is-active" },
+      { container: ".gear-filters", active: ".gear-filter-btn.is-active" },
+      { container: ".gear-loadouts-btns", active: ".gear-preset-btn.is-active" },
+    ];
+
+    groups.forEach(({ container: cSel, active: aSel }) => {
+      const container = document.querySelector(cSel);
+      if (!container) return;
+
+      const sync = (instant = false) => {
+        const activeBtn = container.querySelector(aSel);
+        if (activeBtn) syncSlidingPill(container, activeBtn, instant);
+      };
+
+      sync(true);
+      document.fonts?.ready?.then(() => sync(true));
+
+      const ro = new ResizeObserver(() => sync(true));
+      ro.observe(container);
+    });
+  }
+
+  function flipFilter(cards, applyFilterFn) {
+    const list = [...cards];
+    if (reduced) {
+      applyFilterFn();
+      list.forEach(c => { if (!c.hidden) c.classList.add("is-visible"); });
+      return;
+    }
+
+    const firstRects = new Map();
+    list.forEach(card => {
+      if (!card.hidden && card.offsetParent !== null) {
+        firstRects.set(card, card.getBoundingClientRect());
+      }
+      card.classList.remove("is-flip-entering");
+    });
+
+    applyFilterFn();
+
+    const moving = [];
+    const entering = [];
+
+    list.forEach(card => {
+      if (card.hidden) return;
+      card.classList.add("is-visible");
+      const last = card.getBoundingClientRect();
+      const first = firstRects.get(card);
+
+      if (first) {
+        const dx = first.left - last.left;
+        const dy = first.top - last.top;
+        if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) {
+          moving.push({ card, dx, dy });
+        }
+      } else {
+        entering.push(card);
+      }
+    });
+
+    moving.forEach(({ card, dx, dy }) => {
+      card.style.transition = "none";
+      card.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+    });
+
+    if (moving.length) void document.body.offsetHeight;
+
+    requestAnimationFrame(() => {
+      moving.forEach(({ card }) => {
+        card.style.transition = "transform 480ms cubic-bezier(0.22, 1, 0.36, 1)";
+        card.style.transform = "translate3d(0, 0, 0)";
+        setTimeout(() => {
+          card.style.transform = "";
+          card.style.transition = "";
+        }, 500);
+      });
+
+      entering.forEach((card, idx) => {
+        card.style.setProperty("--flip-delay", `${Math.min(idx, 6) * 40}ms`);
+        card.classList.add("is-flip-entering");
+        setTimeout(() => {
+          card.classList.remove("is-flip-entering");
+          card.style.removeProperty("--flip-delay");
+        }, 620 + Math.min(idx, 6) * 40);
+      });
+    });
+  }
+
+  window.MotionSuite = {
+    syncSlidingPill,
+    flipFilter,
+  };
+
+  /* ══════════════════════════════════════════════════════════════════════════
+     9. OPTICAL SHUTTER CLICK PULSE (NO SPLATTER DOTS)
      A clean, luminous optical lens flare ring on click
   ══════════════════════════════════════════════════════════════════════════ */
   function initClickOptics() {
@@ -646,6 +908,9 @@
     initViewfinderCursor();
     initImpressionistWind();
     initMagneticCards();
+    initMagneticControls();
+    initScrollParallax();
+    initSlidingPills();
     initClickOptics();
     initScrollBrush();
   });

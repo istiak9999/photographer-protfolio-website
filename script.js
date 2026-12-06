@@ -80,17 +80,20 @@
   }));
 
   /* ==========================================================================
-     04. Reveal on Scroll
+     04. Reveal on Scroll (Batch Staggered)
      ========================================================================== */
   const revealElements = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
+  if ("IntersectionObserver" in window && !prefersReducedMotion) {
     const observer = new IntersectionObserver((entries) => {
+      let batchIndex = 0;
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
+        const el = entry.target;
+        el.style.setProperty("--delay", `${Math.min(batchIndex++, 5) * 65}ms`);
+        el.classList.add("is-visible");
+        observer.unobserve(el);
       });
-    }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+    }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
     revealElements.forEach(el => observer.observe(el));
   } else { revealElements.forEach(el => el.classList.add("is-visible")); }
 
@@ -101,21 +104,34 @@
   });
 
   /* ==========================================================================
-     04. Gallery Filtering
+     04. Gallery Filtering (FLIP Layout + Sliding Pill)
      ========================================================================== */
+  const filtersContainer = document.querySelector(".filters");
   const filterButtons = [...document.querySelectorAll(".filter-btn")];
   const workCards = [...document.querySelectorAll(".work-card")];
 
   const setFilter = (filter) => {
+    let activeBtn = null;
     filterButtons.forEach(btn => {
       const active = btn.dataset.filter === filter;
       btn.classList.toggle("is-active", active);
       btn.setAttribute("aria-pressed", String(active));
+      if (active) activeBtn = btn;
     });
-    workCards.forEach(card => {
-      const visible = filter === "all" || card.dataset.category === filter;
-      card.hidden = !visible;
-    });
+    if (filtersContainer && activeBtn) {
+      window.MotionSuite?.syncSlidingPill(filtersContainer, activeBtn);
+    }
+    const apply = () => {
+      workCards.forEach(card => {
+        const visible = filter === "all" || card.dataset.category === filter;
+        card.hidden = !visible;
+      });
+    };
+    if (window.MotionSuite?.flipFilter) {
+      window.MotionSuite.flipFilter(workCards, apply);
+    } else {
+      apply();
+    }
   };
 
   filterButtons.forEach(btn => btn.addEventListener("click", () => setFilter(btn.dataset.filter)));
@@ -135,13 +151,15 @@
   const lightboxLike = lightbox.querySelector(".like-btn");
   const lightboxComment = lightbox.querySelector(".comment-btn");
 
+  const lightboxContent = lightbox?.querySelector(".lightbox-content");
+
   let visibleCards = [];
   let currentIndex = 0;
   let lastTrigger = null;
 
   const getVisibleCards = () => workCards.filter(card => !card.hidden);
 
-  const renderLightbox = () => {
+  const renderLightbox = (dir = null) => {
     const card = visibleCards[currentIndex];
     if (!card) return;
     const link = card.querySelector(".work-link");
@@ -151,6 +169,14 @@
     const loc = card.querySelector(".work-location")?.textContent || "";
     const likeSource = card.querySelector(".like-btn");
     const commentSource = card.querySelector(".comment-btn");
+
+    if (lightboxContent) {
+      lightboxContent.classList.remove("is-dir-next", "is-dir-prev");
+      if (dir && !prefersReducedMotion) {
+        void lightboxContent.offsetWidth;
+        lightboxContent.classList.add(dir === "next" ? "is-dir-next" : "is-dir-prev");
+      }
+    }
     
     lightbox.classList.add("is-loading");
     lightboxImg.src = src;
@@ -189,6 +215,7 @@
   const closeLightbox = () => {
     if (!lightbox.classList.contains("is-open")) return;
     lightbox.classList.remove("is-open", "is-loading");
+    lightboxContent?.classList.remove("is-dir-next", "is-dir-prev");
     lightbox.setAttribute("aria-hidden", "true");
     body.classList.remove("lightbox-open");
     if (lastTrigger) lastTrigger.focus({ preventScroll: true });
@@ -197,12 +224,12 @@
   const showPrev = () => {
     if (visibleCards.length < 2) return;
     currentIndex = (currentIndex - 1 + visibleCards.length) % visibleCards.length;
-    renderLightbox();
+    renderLightbox("prev");
   };
   const showNext = () => {
     if (visibleCards.length < 2) return;
     currentIndex = (currentIndex + 1) % visibleCards.length;
-    renderLightbox();
+    renderLightbox("next");
   };
 
   workCards.forEach(card => {

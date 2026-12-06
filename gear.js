@@ -223,6 +223,8 @@
   };
 
   /* ── 2. DOM Elements ────────────────────────────────────────────────────── */
+  const gearFiltersContainer = document.querySelector(".gear-filters");
+  const gearPresetsContainer = document.querySelector(".gear-loadouts-btns");
   const filterBtns = document.querySelectorAll(".gear-filter-btn");
   const presetBtns = document.querySelectorAll(".gear-preset-btn");
   const gearCards = document.querySelectorAll(".gear-card");
@@ -233,8 +235,8 @@
   let currentCategory = "all";
   let currentLoadout = "all";
 
-  /* ── 3. Category Filter Logic ───────────────────────────────────────────── */
-  function filterGear() {
+  /* ── 3. Category Filter Logic (FLIP Layout) ────────────────────────────── */
+  function applyGearFilter() {
     gearCards.forEach(card => {
       const id = card.dataset.gearId;
       const data = GEAR_DATA[id];
@@ -257,6 +259,14 @@
     });
   }
 
+  function filterGear() {
+    if (window.MotionSuite?.flipFilter) {
+      window.MotionSuite.flipFilter(gearCards, applyGearFilter);
+    } else {
+      applyGearFilter();
+    }
+  }
+
   filterBtns.forEach(btn => {
     btn.addEventListener("click", () => {
       filterBtns.forEach(b => {
@@ -266,6 +276,7 @@
       btn.classList.add("is-active");
       btn.setAttribute("aria-pressed", "true");
       currentCategory = btn.dataset.filter.toLowerCase();
+      window.MotionSuite?.syncSlidingPill(gearFiltersContainer, btn);
       filterGear();
     });
   });
@@ -276,12 +287,17 @@
       const loadout = btn.dataset.preset;
       presetBtns.forEach(b => b.classList.remove("is-active"));
 
+      let activePresetBtn = btn;
       if (currentLoadout === loadout) {
         currentLoadout = "all";
-        presetBtns[0]?.classList.add("is-active");
+        activePresetBtn = presetBtns[0];
+        activePresetBtn?.classList.add("is-active");
       } else {
         btn.classList.add("is-active");
         currentLoadout = loadout;
+      }
+      if (activePresetBtn) {
+        window.MotionSuite?.syncSlidingPill(gearPresetsContainer, activePresetBtn);
       }
       filterGear();
     });
