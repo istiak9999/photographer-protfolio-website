@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/images/alpine.jpg">
+  <link rel="preload" as="image" href="assets/images/dark-peaks.jpg">
   <link rel="stylesheet" href="styles.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -85,14 +85,24 @@
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero-bg">
-        <img class="hero-slide is-active" src="assets/images/alpine.jpg" alt="" aria-hidden="true" fetchpriority="high">
+        <img class="hero-slide is-active" src="assets/images/dark-peaks.jpg" alt="" aria-hidden="true" fetchpriority="high">
+        <img class="hero-slide" src="assets/images/dark-storm.jpg" alt="" aria-hidden="true" loading="eager">
+        <img class="hero-slide" src="assets/images/dark-canopy.jpg" alt="" aria-hidden="true" loading="eager">
+        <img class="hero-slide" src="assets/images/dark-forest.jpg" alt="" aria-hidden="true" loading="eager">
+        <img class="hero-slide" src="assets/images/dark-coast.jpg" alt="" aria-hidden="true" loading="eager">
+        <img class="hero-slide" src="assets/images/alpine.jpg" alt="" aria-hidden="true" loading="eager">
         <img class="hero-slide" src="assets/images/forest.jpg" alt="" aria-hidden="true" loading="eager">
         <img class="hero-slide" src="assets/images/dust-gold.jpg" alt="" aria-hidden="true" loading="eager">
         <img class="hero-slide" src="assets/images/salt-wind.jpg" alt="" aria-hidden="true" loading="eager">
         <img class="hero-slide" src="assets/images/interlude.jpg" alt="" aria-hidden="true" loading="eager">
         <div class="hero-overlay" aria-hidden="true"></div>
         <div class="hero-dots" role="group" aria-label="Choose hero image">
-          <button class="hero-dot is-active" type="button" aria-label="Show alpine image" aria-current="true"></button>
+          <button class="hero-dot is-active" type="button" aria-label="Show starry mountain peaks image" aria-current="true"></button>
+          <button class="hero-dot" type="button" aria-label="Show dark storm wave image"></button>
+          <button class="hero-dot" type="button" aria-label="Show misty forest canopy image"></button>
+          <button class="hero-dot" type="button" aria-label="Show dark evergreen ridge image"></button>
+          <button class="hero-dot" type="button" aria-label="Show dark ocean swell image"></button>
+          <button class="hero-dot" type="button" aria-label="Show alpine image"></button>
           <button class="hero-dot" type="button" aria-label="Show forest image"></button>
           <button class="hero-dot" type="button" aria-label="Show mountain sunset image"></button>
           <button class="hero-dot" type="button" aria-label="Show sea sunset image"></button>
@@ -128,7 +138,7 @@
       
       <div class="hero-stats" aria-hidden="true">
         <div class="stat">
-          <span class="stat-num" data-count="9">0</span>
+          <span class="stat-num" data-count="18">0</span>
           <span class="stat-label">Frames</span>
         </div>
         <div class="stat">
@@ -392,6 +402,96 @@
             </div>
           </a>
         </figure>
+
+        <figure class="work-card reveal" data-id="frame-14" data-category="landscape" style="--delay: 100ms;">
+          <a class="work-link" href="#lightbox" data-full="assets/images/dark-peaks.jpg" aria-label="View Nocturne Above Timberline">
+            <div class="work-media">
+              <img src="assets/images/dark-peaks.jpg" alt="Snow-capped alpine peaks silhouetted under a deep starry night sky" loading="lazy">
+              <div class="work-overlay">
+                <div class="work-info">
+                  <span class="work-cat">Landscape</span>
+                  <h3 class="work-title">Nocturne Above Timberline</h3>
+                  <p class="work-location">High Alpine Ridge</p>
+                </div>
+                <span class="work-expand" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </span>
+              </div>
+            </div>
+          </a>
+        </figure>
+
+        <figure class="work-card reveal" data-id="frame-15" data-category="landscape" style="--delay: 160ms;">
+          <a class="work-link" href="#lightbox" data-full="assets/images/dark-storm.jpg" aria-label="View Blackwater Swell">
+            <div class="work-media">
+              <img src="assets/images/dark-storm.jpg" alt="Dark ocean wave cresting beneath brooding storm clouds" loading="lazy">
+              <div class="work-overlay">
+                <div class="work-info">
+                  <span class="work-cat">Landscape</span>
+                  <h3 class="work-title">Blackwater Swell</h3>
+                  <p class="work-location">North Pacific</p>
+                </div>
+                <span class="work-expand" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </span>
+              </div>
+            </div>
+          </a>
+        </figure>
+
+        <figure class="work-card reveal" data-id="frame-16" data-category="landscape" style="--delay: 220ms;">
+          <a class="work-link" href="#lightbox" data-full="assets/images/dark-canopy.jpg" aria-label="View Cathedral in Fog">
+            <div class="work-media">
+              <img src="assets/images/dark-canopy.jpg" alt="Low-angle view up through shadowy tall pines into silver mist" loading="lazy">
+              <div class="work-overlay">
+                <div class="work-info">
+                  <span class="work-cat">Landscape</span>
+                  <h3 class="work-title">Cathedral in Fog</h3>
+                  <p class="work-location">Cascade Foothills, WA</p>
+                </div>
+                <span class="work-expand" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </span>
+              </div>
+            </div>
+          </a>
+        </figure>
+
+        <figure class="work-card reveal" data-id="frame-17" data-category="landscape" style="--delay: 280ms;">
+          <a class="work-link" href="#lightbox" data-full="assets/images/dark-forest.jpg" aria-label="View Quiet After Dusk">
+            <div class="work-media">
+              <img src="assets/images/dark-forest.jpg" alt="Dark evergreen ridge shrouded in low drifting fog" loading="lazy">
+              <div class="work-overlay">
+                <div class="work-info">
+                  <span class="work-cat">Landscape</span>
+                  <h3 class="work-title">Quiet After Dusk</h3>
+                  <p class="work-location">Olympic Peninsula, WA</p>
+                </div>
+                <span class="work-expand" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </span>
+              </div>
+            </div>
+          </a>
+        </figure>
+
+        <figure class="work-card reveal" data-id="frame-18" data-category="landscape" style="--delay: 340ms;">
+          <a class="work-link" href="#lightbox" data-full="assets/images/dark-coast.jpg" aria-label="View Steel Tide">
+            <div class="work-media">
+              <img src="assets/images/dark-coast.jpg" alt="Deep blue-grey ocean waves breaking under dark overcast sky" loading="lazy">
+              <div class="work-overlay">
+                <div class="work-info">
+                  <span class="work-cat">Landscape</span>
+                  <h3 class="work-title">Steel Tide</h3>
+                  <p class="work-location">Oregon Coast, OR</p>
+                </div>
+                <span class="work-expand" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </span>
+              </div>
+            </div>
+          </a>
+        </figure>
       </div>
     </section>
 
@@ -647,7 +747,7 @@
         <p id="lightbox-meta"></p>
       </div>
     </div>
-    <div class="lightbox-counter" id="lightbox-counter" aria-hidden="true">01 / 09</div>
+    <div class="lightbox-counter" id="lightbox-counter" aria-hidden="true">01 / 18</div>
   </div>
 
   <!-- Article Reader Modal -->

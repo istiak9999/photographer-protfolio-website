@@ -4183,25 +4183,116 @@ body { background: var(--bg); color: var(--fg); }
 .js .work-card.reveal .work-media img,
 .js .journal-card.reveal .journal-media img,
 .js .gear-card.reveal .gear-card-visual img {
-  transform: scale(1.09);
+  scale: 1.08;
+  transition:
+    scale 900ms var(--ease-expo),
+    translate 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 650ms ease;
 }
 
 .js .work-card.reveal.is-visible .work-media img,
 .js .journal-card.reveal.is-visible .journal-media img,
 .js .gear-card.reveal.is-visible .gear-card-visual img {
-  transform: scale(1);
+  scale: 1;
 }
 
 .js .work-card.reveal.is-visible:hover .work-media img,
 .js .journal-card.reveal.is-visible:hover .journal-media img,
 .js .gear-card.reveal.is-visible:hover .gear-card-visual img {
-  transform: scale(1.05);
+  scale: 1.05;
 }
 
-/* 3. Scroll-Linked Parallax Layers */
-.interlude-bg img {
-  transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1.16);
+/* 3. Scroll-Linked Parallax & Living Image Motion */
+@keyframes hero-living-pan {
+  0%   { transform: scale(1.12) translate3d(-2.2%, -1.3%, 0); }
+  50%  { transform: scale(1.17) translate3d(1.6%, 1.1%, 0); }
+  100% { transform: scale(1.19) translate3d(2.3%, -1.4%, 0); }
+}
+
+@keyframes hero-mist-flow {
+  0%   { transform: translate3d(-6%, -3%, 0) scale(1.06); opacity: 0.42; }
+  50%  { transform: translate3d(4%, 3%, 0) scale(1.14); opacity: 0.62; }
+  100% { transform: translate3d(7%, -2%, 0) scale(1.08); opacity: 0.46; }
+}
+
+@keyframes living-drift-a {
+  0%   { transform: scale(1.07) translate3d(-2.0%, -1.1%, 0); }
+  50%  { transform: scale(1.13) translate3d(1.4%, 0.9%, 0); }
+  100% { transform: scale(1.15) translate3d(2.1%, -1.3%, 0); }
+}
+
+@keyframes living-drift-b {
+  0%   { transform: scale(1.14) translate3d(1.9%, 1.1%, 0); }
+  50%  { transform: scale(1.09) translate3d(-0.9%, -1.3%, 0); }
+  100% { transform: scale(1.07) translate3d(-2.1%, 0.9%, 0); }
+}
+
+@keyframes living-drift-c {
+  0%   { transform: scale(1.08) translate3d(0%, 1.7%, 0); }
+  50%  { transform: scale(1.14) translate3d(-1.7%, -0.5%, 0); }
+  100% { transform: scale(1.11) translate3d(1.7%, -1.5%, 0); }
+}
+
+@keyframes lightbox-living-float {
+  0%   { transform: scale(1.005) translate3d(-0.7%, -0.4%, 0); }
+  50%  { transform: scale(1.032) translate3d(0.6%, 0.4%, 0); }
+  100% { transform: scale(1.015) translate3d(0.8%, -0.5%, 0); }
+}
+
+/* Hero multi-plane living background */
+.hero-bg {
+  scale: 1.03;
+  transform: perspective(1400px) rotateY(var(--hero-ry, 0deg)) rotateX(var(--hero-rx, 0deg));
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
+}
+
+.hero-bg::after {
+  content: "";
+  position: absolute;
+  inset: -15%;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 45% at 28% 35%, rgba(232, 175, 48, 0.14), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 75% 65%, rgba(107, 150, 184, 0.18), transparent 72%);
+  mix-blend-mode: screen;
+  animation: hero-mist-flow 15s ease-in-out infinite alternate;
+}
+
+.hero-overlay { z-index: 2; }
+.hero-dots { z-index: 4; }
+.hero-content, .hero-stats { z-index: 3; }
+
+.hero-bg img,
+.hero-bg img.is-active {
+  translate: var(--hero-x, 0px) var(--hero-y, 0px);
+  animation: hero-living-pan 16s ease-in-out infinite alternate;
+  will-change: transform, translate, opacity;
+}
+
+/* Gallery, Journal, Gear, About & Interlude continuous living motion */
+.work-media img,
+.journal-media img,
+.gear-card-visual img {
+  translate: var(--img-pan-x, 0px) var(--img-pan-y, 0px);
+  will-change: transform, translate, scale;
+}
+
+.work-card:nth-child(3n + 1) .work-media img { animation: living-drift-a 16s ease-in-out -2s infinite alternate; }
+.work-card:nth-child(3n + 2) .work-media img { animation: living-drift-b 19s ease-in-out -7s infinite alternate; }
+.work-card:nth-child(3n + 3) .work-media img { animation: living-drift-c 17s ease-in-out -11s infinite alternate; }
+
+.journal-card:nth-child(odd) .journal-media img { animation: living-drift-c 17s ease-in-out -3s infinite alternate; }
+.journal-card:nth-child(even) .journal-media img { animation: living-drift-a 19s ease-in-out -9s infinite alternate; }
+
+.gear-card:nth-child(odd) .gear-card-visual img { animation: living-drift-a 17s ease-in-out -4s infinite alternate; }
+.gear-card:nth-child(even) .gear-card-visual img { animation: living-drift-b 20s ease-in-out -10s infinite alternate; }
+
+.interlude-bg img {
+  translate: 0 var(--parallax-y, 0px);
+  animation: living-drift-a 18s ease-in-out infinite alternate;
+  will-change: transform, translate;
 }
 
 .interlude-content {
@@ -4210,13 +4301,20 @@ body { background: var(--bg); color: var(--fg); }
 }
 
 .about-image img {
-  transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1.08);
-  transition: transform 650ms var(--ease-expo);
-  will-change: transform;
+  translate: 0 var(--parallax-y, 0px);
+  scale: 1;
+  animation: living-drift-b 18s ease-in-out infinite alternate;
+  transition: scale 650ms var(--ease-expo);
+  will-change: transform, translate, scale;
 }
 
 .about-image:hover img {
-  transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1.11);
+  scale: 1.04;
+}
+
+.lightbox.is-open #lightbox-img {
+  animation: lightbox-living-float 13s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
 /* Gear analog stock meters animate width on scroll reveal */
@@ -4420,13 +4518,11 @@ body { background: var(--bg); color: var(--fg); }
   }
 }
 
-.lightbox-content.is-dir-next #lightbox-img,
-.lightbox-content.is-dir-next .lightbox-caption {
+.lightbox-content.is-dir-next {
   animation: lightbox-slide-next 420ms var(--ease-expo) both;
 }
 
-.lightbox-content.is-dir-prev #lightbox-img,
-.lightbox-content.is-dir-prev .lightbox-caption {
+.lightbox-content.is-dir-prev {
   animation: lightbox-slide-prev 420ms var(--ease-expo) both;
 }
 
@@ -4464,10 +4560,17 @@ body { background: var(--bg); color: var(--fg); }
   .js .gear-hero-desc,
   .js .gear-stats-strip,
   .is-flip-entering,
-  .lightbox-content.is-dir-next #lightbox-img,
-  .lightbox-content.is-dir-next .lightbox-caption,
-  .lightbox-content.is-dir-prev #lightbox-img,
-  .lightbox-content.is-dir-prev .lightbox-caption {
+  .lightbox-content.is-dir-next,
+  .lightbox-content.is-dir-prev,
+  .hero-bg::after,
+  .hero-bg img,
+  .hero-bg img.is-active,
+  .work-media img,
+  .journal-media img,
+  .gear-card-visual img,
+  .interlude-bg img,
+  .about-image img,
+  .lightbox.is-open #lightbox-img {
     animation: none !important;
   }
   .js .reveal,
@@ -4490,11 +4593,18 @@ body { background: var(--bg); color: var(--fg); }
     transform: scaleX(1) !important;
     transition: none !important;
   }
+  .hero-bg,
   .hero-content,
+  .work-media img,
+  .journal-media img,
+  .gear-card-visual img,
   .interlude-bg img,
   .interlude-content,
-  .about-image img {
+  .about-image img,
+  #lightbox-img {
     transform: none !important;
+    translate: none !important;
+    scale: 1 !important;
     opacity: 1 !important;
   }
   .motion-pill {

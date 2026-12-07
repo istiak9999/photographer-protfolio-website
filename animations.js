@@ -36,6 +36,8 @@
   function initStarryNight() {
     const heroSection = document.querySelector(".hero");
     if (!heroSection) return;
+    const heroBg = heroSection.querySelector(".hero-bg");
+    const host = heroBg || heroSection;
 
     const canvas = document.createElement("canvas");
     canvas.id = "starry-canvas";
@@ -45,11 +47,15 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 0;
-      opacity: 0.55;
+      z-index: 1;
+      opacity: 0.62;
     `;
-    heroSection.style.position = "relative";
-    heroSection.insertBefore(canvas, heroSection.firstChild);
+    const overlay = heroBg?.querySelector(".hero-overlay");
+    if (overlay) heroBg.insertBefore(canvas, overlay);
+    else {
+      if (getComputedStyle(host).position === "static") host.style.position = "relative";
+      host.insertBefore(canvas, host.firstChild);
+    }
 
     const ctx = canvas.getContext("2d");
     let W, H;
@@ -154,8 +160,8 @@
     }
 
     function resize() {
-      W = canvas.width  = heroSection.offsetWidth;
-      H = canvas.height = heroSection.offsetHeight;
+      W = canvas.width  = host.offsetWidth;
+      H = canvas.height = host.offsetHeight;
     }
 
     function init() {
@@ -173,7 +179,7 @@
     }
 
     const ro = new ResizeObserver(() => { resize(); });
-    ro.observe(heroSection);
+    ro.observe(host);
 
     init();
     if (!reduced) loop();
@@ -517,6 +523,8 @@
           card.style.transform = `perspective(820px) rotateY(${dx * maxTiltX}deg) rotateX(${-dy * maxTiltY}deg) translateZ(5px)`;
           card.style.setProperty("--shimmer-x", pctX);
           card.style.setProperty("--shimmer-y", pctY);
+          card.style.setProperty("--img-pan-x", `${(-dx * 9).toFixed(2)}px`);
+          card.style.setProperty("--img-pan-y", `${(-dy * 7).toFixed(2)}px`);
         });
       });
 
@@ -524,6 +532,8 @@
         cancelAnimationFrame(raf);
         card.style.transition = "transform 0.52s cubic-bezier(0.34, 1.38, 0.64, 1)";
         card.style.transform = "perspective(820px) rotateY(0deg) rotateX(0deg) translateZ(0px)";
+        card.style.setProperty("--img-pan-x", "0px");
+        card.style.setProperty("--img-pan-y", "0px");
         resetTimer = setTimeout(() => {
           card.style.transform = "";
           card.style.transition = "";

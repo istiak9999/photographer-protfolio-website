@@ -427,22 +427,57 @@
       else startHeroSlideshow();
     });
 
+    const heroBg = hero.querySelector(".hero-bg");
     const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    if (canHover && !prefersReducedMotion) {
-      let pointerFrame = null;
+    if (canHover && !prefersReducedMotion && heroBg) {
+      let targetX = 0, targetY = 0, curX = 0, curY = 0;
+      let targetRx = 0, targetRy = 0, curRx = 0, curRy = 0;
+      let pointerRaf = null;
+
+      const stepHeroParallax = () => {
+        curX += (targetX - curX) * 0.09;
+        curY += (targetY - curY) * 0.09;
+        curRx += (targetRx - curRx) * 0.09;
+        curRy += (targetRy - curRy) * 0.09;
+
+        heroBg.style.setProperty("--hero-x", `${curX.toFixed(2)}px`);
+        heroBg.style.setProperty("--hero-y", `${curY.toFixed(2)}px`);
+        heroBg.style.setProperty("--hero-rx", `${curRx.toFixed(3)}deg`);
+        heroBg.style.setProperty("--hero-ry", `${curRy.toFixed(3)}deg`);
+
+        if (
+          Math.abs(targetX - curX) > 0.05 ||
+          Math.abs(targetY - curY) > 0.05 ||
+          Math.abs(targetRx - curRx) > 0.005 ||
+          Math.abs(targetRy - curRy) > 0.005
+        ) {
+          pointerRaf = requestAnimationFrame(stepHeroParallax);
+        } else {
+          pointerRaf = null;
+        }
+      };
+
+      const startStep = () => {
+        if (!pointerRaf) pointerRaf = requestAnimationFrame(stepHeroParallax);
+      };
+
       hero.addEventListener("pointermove", event => {
-        if (pointerFrame) cancelAnimationFrame(pointerFrame);
-        pointerFrame = requestAnimationFrame(() => {
-          const bounds = hero.getBoundingClientRect();
-          const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * -8;
-          const y = ((event.clientY - bounds.top) / bounds.height - 0.5) * -8;
-          heroSlides[heroIndex].style.setProperty("--hero-x", `${x}px`);
-          heroSlides[heroIndex].style.setProperty("--hero-y", `${y}px`);
-        });
+        const bounds = hero.getBoundingClientRect();
+        const nx = (event.clientX - bounds.left) / bounds.width - 0.5;
+        const ny = (event.clientY - bounds.top) / bounds.height - 0.5;
+        targetX = nx * -44;
+        targetY = ny * -32;
+        targetRy = nx * 3.0;
+        targetRx = ny * -2.2;
+        startStep();
       });
+
       hero.addEventListener("pointerleave", () => {
-        heroSlides[heroIndex].style.setProperty("--hero-x", "0px");
-        heroSlides[heroIndex].style.setProperty("--hero-y", "0px");
+        targetX = 0;
+        targetY = 0;
+        targetRx = 0;
+        targetRy = 0;
+        startStep();
       });
     }
   }
