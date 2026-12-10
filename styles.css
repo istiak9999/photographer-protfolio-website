@@ -3795,52 +3795,61 @@ section { padding-block: clamp(4.5rem, 8vw, 7.5rem); }
   transform: translateY(-1px);
 }
 
-/* Modern editorial palette: blue and yellow from the selected SchemeColor palette. */
+/* Modern editorial palette: softened blue and muted yellow. */
 :root {
   color-scheme: light;
-  --bg: #E7E6DD;
-  --bg-elevated: #F2F1EA;
-  --fg: #0F2043;
-  --fg-soft: #162F65;
-  --fg-muted: #3361AC;
-  --accent: #E8AF30;
-  --accent-hover: #E8C766;
-  --line: #C8C8BD;
-  --line-strong: #3361AC;
-  --card-bg: #F2F1EA;
-  --overlay: rgba(15, 32, 67, .44);
-  --overlay-strong: rgba(15, 32, 67, .78);
-  --glass-surface: rgba(242, 241, 234, .76);
-  --glass-surface-strong: rgba(242, 241, 234, .9);
-  --glass-edge: rgba(255, 255, 255, .74);
-  --glass-shadow: 0 16px 42px rgba(15, 32, 67, .10), inset 0 1px 0 rgba(255, 255, 255, .72);
+  --bg: #DEDCD3;
+  --bg-elevated: #E8E7DF;
+  --fg: #101F40;
+  --fg-soft: #25365A;
+  --fg-muted: #5A718F;
+  --accent: #B88A2A;
+  --accent-hover: #A27622;
+  --line: #BCBBB1;
+  --line-strong: #55709A;
+  --card-bg: #E8E7DF;
+  --overlay: rgba(15, 32, 67, .48);
+  --overlay-strong: rgba(15, 32, 67, .80);
+  --glass-surface: rgba(232, 231, 223, .78);
+  --glass-surface-strong: rgba(232, 231, 223, .92);
+  --glass-edge: rgba(255, 255, 255, .60);
+  --glass-shadow: 0 16px 42px rgba(15, 32, 67, .08), inset 0 1px 0 rgba(255, 255, 255, .60);
 }
 
 body { background: var(--bg); color: var(--fg); }
-.site-header.scrolled {
+.site-header {
+  padding: .35rem .45rem .35rem .7rem;
   background: transparent;
-  border-color: transparent;
+  border: 0;
   box-shadow: none;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
-.brand-mark { background: var(--accent); color: #0F2043; }
+.site-header.scrolled {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.brand-mark { width: 30px; height: 30px; background: var(--accent); color: #F0EEE5; }
+.brand { gap: .55rem; font-size: .95rem; }
 .hero-overlay {
   background: linear-gradient(90deg, rgba(15, 32, 67, .72), rgba(15, 32, 67, .18) 78%),
               linear-gradient(0deg, rgba(15, 32, 67, .44), transparent 58%);
 }
-.hero-title .title-line--accent { color: #E8C766; }
-.btn-primary { background: var(--accent); color: #0F2043; }
+.hero-title .title-line--accent { color: #C8A95D; }
+.btn-primary { background: var(--accent); color: #101F40; }
 .btn-primary:hover { background: var(--accent-hover); }
 .filter-btn.is-active,
 .gear-filter-btn.is-active,
 .gear-preset-btn.is-active { color: var(--fg); }
-.about, .gear-hero { background: #F2F1EA; }
-.contact { background: #E7E6DD; }
+.about, .gear-hero { background: #E3E1D7; }
+.contact { background: #DEDCD3; }
 .journal-card, .gear-card { background: var(--card-bg); }
-.site-footer { background: #0F2043; color: #E7E6DD; }
-.site-footer a:hover { color: #E8C766; }
-.mobile-menu { background: rgba(231, 230, 221, .96); }
+.site-footer { background: #101F40; color: #DEDCD3; }
+.site-footer a:hover { color: #C8A95D; }
+.mobile-menu { background: rgba(222, 220, 211, .96); }
 .mobile-menu[aria-hidden="true"] { pointer-events: none; }
 .mobile-menu[aria-hidden="false"] { pointer-events: auto; }
 .mobile-menu.is-open .menu-inner {
@@ -3862,23 +3871,23 @@ body { background: var(--bg); color: var(--fg); }
 /* High-contrast button and navigation colors */
 .btn-primary {
   color: #FFFFFF;
-  background: #E8AF30;
-  border: 1px solid #E8AF30;
+  background: var(--accent);
+  border: 1px solid var(--accent);
 }
 .btn-primary:hover {
   color: #FFFFFF;
-  background: #E8C766;
-  border-color: #E8C766;
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
 .btn-secondary {
-  color: #F2F1EA;
-  background: #162F65;
-  border: 1px solid #162F65;
+  color: #E8E7DF;
+  background: #25365A;
+  border: 1px solid #25365A;
 }
 .btn-secondary:hover {
   color: #FFFFFF;
-  background: #3361AC;
-  border-color: #162F65;
+  background: #55709A;
+  border-color: #25365A;
 }
 
 .hero .btn-primary,
@@ -3897,35 +3906,40 @@ body { background: var(--bg); color: var(--fg); }
   border-color: #FFFFFF;
 }
 
+.primary-nav { gap: .48rem; }
 .primary-nav a {
-  padding: .65rem 1rem;
-  color: #F2F1EA;
-  background: #162F65;
-  border: 1px solid #162F65;
+  padding: .36rem .58rem;
+  font-size: .68rem;
+  line-height: 1;
+  color: #FFFFFF;
+  background: rgba(232, 231, 223, .18);
+  border: 1px solid rgba(255, 255, 255, .28);
   border-radius: var(--radius-full);
-  box-shadow: 0 4px 14px rgba(15, 32, 67, .24);
+  box-shadow: 0 2px 8px rgba(15, 32, 67, .05), inset 0 1px 0 rgba(255, 255, 255, .24);
+  -webkit-backdrop-filter: blur(8px) saturate(110%);
+  backdrop-filter: blur(8px) saturate(110%);
 }
 .primary-nav a:hover,
 .primary-nav a:focus-visible {
-  color: #0F2043;
-  background: #E8C766;
-  border-color: #E8AF30;
+  color: #FFFFFF;
+  background: rgba(232, 231, 223, .38);
+  border-color: rgba(255, 255, 255, .48);
 }
-.primary-nav a::after { background: #E8AF30; }
+.primary-nav a::after { background: #B88A2A; }
 
 .menu-toggle,
 .menu-toggle:hover,
 .menu-toggle:focus-visible {
-  color: #F2F1EA;
-  background: #162F65;
-  border-color: #162F65;
-  box-shadow: 0 4px 14px rgba(15, 32, 67, .24);
+  color: #E8E7DF;
+  background: #25365A;
+  border-color: #25365A;
+  box-shadow: 0 4px 14px rgba(15, 32, 67, .16);
 }
 .menu-toggle:hover,
-.menu-toggle:focus-visible { color: #0F2043; background: #E8C766; border-color: #E8AF30; }
-.menu-toggle span { background: #F2F1EA; }
+.menu-toggle:focus-visible { color: #101F40; background: #C8A95D; border-color: #B88A2A; }
+.menu-toggle span { background: #E8E7DF; }
 .menu-toggle:hover span,
-.menu-toggle:focus-visible span { background: #0F2043; }
+.menu-toggle:focus-visible span { background: #101F40; }
 
 @media (min-width: 901px) {
   .mobile-menu { display: none; }
@@ -4474,8 +4488,8 @@ body { background: var(--bg); color: var(--fg); }
 }
 
 .primary-nav a:hover {
-  transform: translate3d(0, -2px, 0);
-  box-shadow: 0 8px 20px rgba(15, 32, 67, 0.2);
+  transform: translate3d(0, -1px, 0);
+  box-shadow: 0 4px 10px rgba(15, 32, 67, 0.12);
 }
 
 .primary-nav a:active {
