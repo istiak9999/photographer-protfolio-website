@@ -1,141 +1,122 @@
 ﻿# Elias Vance Photography
 
-A responsive photography portfolio for Elias Vance, built with semantic HTML, modern CSS, and vanilla JavaScript. It includes a cinematic landing page, filterable portfolio gallery, journal reader, equipment page, awards and client reviews, and a project inquiry form.
+A responsive, two-page photography portfolio built with semantic HTML, CSS, and vanilla JavaScript. It includes a cinematic homepage, filterable gallery, image lightbox, journal reader, contact form, and an interactive equipment guide.
 
-![Preview of the Elias Vance Photography portfolio](preview.png)
+![Elias Vance Photography preview](preview.png)
 
-> **Demo content:** Elias Vance and the included copy, gear, awards, reviews, journal entries, and image credits are portfolio examples. Replace them and confirm permission to use every image before publishing the site as your own work.
+> **Demo content:** Elias Vance, the supporting copy, photography, awards, reviews, and gear details are sample portfolio content. Replace them and confirm permission to use every image before publishing.
 
-## Pages and features
+## Pages
 
-### Portfolio (`index.html`)
+### Portfolio
 
-- Full-height animated hero slideshow with selectable slides
-- Desktop and mobile navigation, including a mobile quick-action tab bar
-- Filterable Landscape, Portrait, Urban, and Wildlife gallery
-- Keyboard-accessible image lightbox with captions and previous/next navigation
-- Photo likes and comments stored locally in the browser
-- Journal cards with an in-page article reader
-- About, awards, client reviews, and contact sections
-- Scroll progress, reveal effects, counters, and pointer-responsive visuals
-- Reduced-motion support and lazy-loaded portfolio images
+`index.html` contains:
 
-### Gear guide (`gear.html`)
+- Animated full-screen hero slideshow
+- Landscape, portrait, urban, and wildlife filters
+- Keyboard-accessible gallery lightbox
+- Local photo likes and comments
+- Journal article reader
+- About, awards, reviews, and contact sections
+- Responsive desktop and mobile navigation
+- Scroll progress, reveal animations, counters, and reduced-motion support
 
-- Fourteen-item equipment showcase for cameras, lenses, film, tripods, meters, and bags
-- Category filters and field-loadout presets
-- Equipment detail drawer with specifications and usage notes
-- Analog workflow and equipment philosophy sections
+### Gear guide
 
-## Built with
+`gear.html` contains a 14-item equipment catalog covering cameras, lenses, film, tripods, meters, and bags. It includes category filters, field-loadout presets, and a specification drawer.
+
+## Technology
 
 - HTML5
-- CSS3 with custom properties, responsive layouts, and animations
+- CSS3 with custom properties and responsive layouts
 - Vanilla JavaScript
-- Google Fonts (`Cormorant Garamond` and `DM Sans`)
-- No framework, package manager, build step, or runtime dependency
+- Google Fonts: Cormorant Garamond and DM Sans
+- No package manager, build step, framework, or server dependency
 
 ## Run locally
 
-Open `index.html` directly in a modern browser, or serve the project folder for the most representative behavior:
+Open `index.html` in a modern browser, or serve the directory with Python:
 
 ```powershell
+cd "d:\projects\web design and web\photographer protfolio website"
 python -m http.server 8000
 ```
 
-Visit `http://localhost:8000`. You can also use a static-site extension such as Live Server in Visual Studio Code.
+Visit:
 
-The gear page is available at `http://localhost:8000/gear.html`.
+- Portfolio: `http://localhost:8000/index.html`
+- Gear guide: `http://localhost:8000/gear.html`
 
 ## Project structure
 
 ```text
 .
-├── index.html       # Main portfolio page and modal markup
-├── gear.html        # Equipment guide and gear detail modal
-├── styles.css       # Shared theme, layout, components, and responsive rules
-├── script.js        # Portfolio, gallery, journal, navigation, and hero interactions
-├── animations.js    # Shared motion and visual effects
-├── interactions.js  # Local photo likes and comments
-├── gear.js          # Gear filters, presets, and specification drawer
-├── preview.png      # README preview image
-├── LICENSE          # MIT license
+├── index.html       Portfolio page
+├── gear.html        Equipment guide
+├── styles.css       Shared styles and responsive layouts
+├── script.js        Portfolio and homepage interactions
+├── animations.js    Shared reveal and motion effects
+├── interactions.js  Browser-local likes and comments
+├── gear.js          Gear filters and detail drawer
+├── preview.png      README preview
+├── LICENSE          MIT license
 └── assets/
-    └── images/      # Hero, portfolio, journal, and equipment images
+    └── images/      Hero, gallery, journal, and gear assets
 ```
 
 ## Customize
 
-### Identity and content
-
-Edit `index.html` and `gear.html` to update the name, page title, descriptions, navigation, biography, locations, awards, reviews, footer, and contact details.
-
-Keep section IDs such as `work`, `about`, `awards`, `reviews`, `journal`, and `contact` consistent with their links if you rename or move sections.
-
 ### Gallery
 
-Gallery items are `.work-card` elements in `index.html`. For each item:
+Gallery items are `.work-card` elements in `index.html`. Update each card's:
 
-1. Set `data-category` to `landscape`, `portrait`, `urban`, or `wildlife`.
-2. Update the thumbnail `src`, full-size `data-full` value, `alt` text, title, category, and location.
-3. Set the category filter button's `data-filter` value to the same category name.
+- `data-category` category
+- `data-full` full-size image path
+- Thumbnail `src` and `alt` text
+- Title and location
 
-The script maintains the lightbox counter and navigation from the currently visible cards.
+Filter buttons use matching `data-filter` values. A full card list is also necessary for lightbox navigation to remain accurate.
 
-### Hero slideshow
+### Hero and journal
 
-The hero slides are `<img class="hero-slide">` elements inside `.hero-bg` in `index.html`. Add or replace images and keep the matching buttons in `.hero-dots` in the same order.
+Hero slides are `<img class="hero-slide">` elements in `.hero-bg`. Keep each slide in the same order as its `.hero-dot` button.
 
-### Journal
+Journal summaries are in `index.html`. Article bodies are stored in the `articles` object in `script.js`; each journal link's `data-article` value must match an article key.
 
-Journal summaries and images are in `index.html`. Full article content is stored in the `articles` object in `script.js`. Each journal link's `data-article` value must match an article object key.
+### Gear
 
-Article body values are rendered as HTML, so use trusted local content only.
-
-### Gear page
-
-Gear cards are in `gear.html`, and the detailed specifications and descriptions live in `GEAR_DATA` in `gear.js`. When adding or renaming a gear item:
-
-- Give the card a matching `data-gear-id` value.
-- Add a matching key to `GEAR_DATA`.
-- Use an appropriate category and loadout metadata for filtering.
-- Update the equipment image, title, role, and specification fields.
+Each gear card in `gear.html` has a `data-gear-id` value. Add or update the matching entry in `GEAR_DATA` in `gear.js`, then keep the card image, title, category, role, and specifications in sync.
 
 ### Contact form
 
-The form markup in `index.html` currently points to a placeholder Formspree endpoint:
+The contact form currently contains a placeholder Formspree endpoint:
 
 ```text
 https://formspree.io/f/your-form-id
 ```
 
-Replace it with a valid form endpoint or connect it to your own backend. Browser validation does not send a real submission until the endpoint is configured.
+Replace it with a valid endpoint or connect the form to a backend before deployment.
 
-### Images and fonts
+## Interaction and storage
 
-Place custom images in `assets/images/` and update paths in both HTML and JavaScript. Image filenames are case-sensitive on many servers.
-
-The main stylesheet starts with theme variables in `:root`. The project also includes a `prefers-color-scheme: dark` palette and responsive breakpoints.
-
-Google Fonts require an internet connection. System font fallbacks remain available offline.
-
-## Interaction details
-
-- `script.js` handles navigation, gallery filtering, lightbox behavior, journal reader dialogs, counters, scroll effects, and the hero slideshow.
-- `animations.js` provides reveal and shared motion effects.
-- `interactions.js` saves photo likes and comments in `localStorage`; this is browser-local and not connected to a database.
-- `gear.js` handles gear categories, loadout presets, and the equipment specification drawer.
+- `script.js` handles navigation, filtering, the lightbox, journal reader, counters, and hero slideshow.
+- `animations.js` handles reveal and shared visual effects.
+- `interactions.js` stores photo likes and comments in `localStorage`. Data remains in the visitor's browser and is not sent to a database.
+- `gear.js` handles gear filtering, presets, and the specification drawer.
 
 ## Accessibility
 
-The site uses semantic landmarks, a skip link, descriptive alternatives, form labels, keyboard-operable dialogs, focus management, and ARIA state attributes. Preserve these conventions when editing markup, and test changes using keyboard navigation and a screen reader.
+The project includes semantic landmarks, skip navigation, descriptive image alternatives, form labels, keyboard-operable controls, focus management, and ARIA state attributes. Test keyboard navigation and screen-reader behavior after content or markup changes.
 
-## Browser support and troubleshooting
+## Troubleshooting
 
-Use a current browser with JavaScript enabled. If an image is missing, verify the path and filename case. If a gallery or journal item does not open, inspect the browser console and confirm that card `data-*` attributes match the values in `script.js`.
+- Confirm asset paths and filename case if images do not load.
+- Keep card and script `data-*` values consistent.
+- Enable JavaScript for filters, dialogs, sliders, and local interactions.
+- Serve over HTTP for the most consistent browser behavior.
 
-## License and image rights
+## License
 
-The project source is licensed under the MIT License. See [LICENSE](LICENSE).
+The source code is licensed under the MIT License. See [LICENSE](LICENSE).
 
-Review third-party fonts, photography, and other asset licenses before reuse. Sample images and identity details are not automatically cleared for commercial use.
+Review third-party font, photography, and asset licenses before reuse. Demo identities and images are not automatically cleared for commercial use.
