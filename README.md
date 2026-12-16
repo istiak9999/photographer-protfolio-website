@@ -1,8 +1,18 @@
 ﻿# Elias Vance Photography
 
-A responsive, two-page photography portfolio built with semantic HTML, CSS, and vanilla JavaScript. It includes a cinematic homepage, filterable gallery, image lightbox, journal reader, contact form, and an interactive equipment guide.
+A polished, responsive photography portfolio for a fictional Portland-based photographer. Built with semantic HTML, CSS, and vanilla JavaScript, the site combines cinematic storytelling with practical interactive features: a full-screen hero, filterable portfolio, keyboard-accessible lightbox, journal reader, browser-local engagement data, and an interactive gear guide.
 
 ![Elias Vance Photography preview](preview.png)
+
+## Highlights
+
+- Cinematic, auto-advancing hero slideshow with manual controls
+- Filterable landscape, portrait, urban, and wildlife portfolio
+- Accessible image lightbox with keyboard navigation
+- Photo likes and comments saved to browser `localStorage`
+- In-page journal reader and responsive mobile navigation
+- 14-item equipment catalog with presets and specification drawer
+- Scroll progress, reveal animations, counters, and reduced-motion support
 
 > **Demo content:** Elias Vance, the supporting copy, photography, awards, reviews, and gear details are sample portfolio content. Replace them and confirm permission to use every image before publishing.
 
@@ -27,25 +37,34 @@ A responsive, two-page photography portfolio built with semantic HTML, CSS, and 
 
 ## Technology
 
-- HTML5
-- CSS3 with custom properties and responsive layouts
-- Vanilla JavaScript
-- Google Fonts: Cormorant Garamond and DM Sans
-- No package manager, build step, framework, or server dependency
+| Area | Implementation |
+| --- | --- |
+| Structure | Semantic HTML5 |
+| Styling | Modern CSS, custom properties, Grid, Flexbox |
+| Behavior | Framework-free JavaScript (ES6+) |
+| Typography | Cormorant Garamond and DM Sans from Google Fonts |
+| Data | Browser `localStorage`; no database or backend required |
+| Tooling | No package manager, build step, or runtime dependency |
 
 ## Run locally
 
-Open `index.html` in a modern browser, or serve the directory with Python:
+### Quick preview
+
+Open `index.html` in a modern browser. Using a local server is recommended for consistent asset loading and browser behavior.
+
+### Python HTTP server
 
 ```powershell
 cd "d:\projects\web design and web\photographer protfolio website"
 python -m http.server 8000
 ```
 
-Visit:
+Then visit:
 
-- Portfolio: `http://localhost:8000/index.html`
-- Gear guide: `http://localhost:8000/gear.html`
+- Portfolio: [http://localhost:8000/index.html](http://localhost:8000/index.html)
+- Gear guide: [http://localhost:8000/gear.html](http://localhost:8000/gear.html)
+
+You can also use the VS Code **Live Server** extension or serve the folder through any static hosting provider.
 
 ## Project structure
 
@@ -96,6 +115,17 @@ https://formspree.io/f/your-form-id
 ```
 
 Replace it with a valid endpoint or connect the form to a backend before deployment.
+
+## Deployment
+
+This is a static website, so it can be deployed to GitHub Pages, Netlify, Vercel, Cloudflare Pages, or a traditional web host. Preserve the repository's relative asset paths and serve `index.html` as the site entry point.
+
+Before deployment:
+
+1. Replace the demo identity and contact details.
+2. Confirm rights to every photograph and third-party asset.
+3. Replace the placeholder Formspree form endpoint.
+4. Test filters, dialogs, navigation, and storage in desktop and mobile browsers.
 
 ## Interaction and storage
 
