@@ -3722,22 +3722,27 @@ section { padding-block: clamp(4.5rem, 8vw, 7.5rem); }
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
+.brand-mark {
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+}
 .menu-toggle,
 .menu-toggle:hover,
 .menu-toggle:focus-visible {
   position: relative;
   z-index: 1;
-  color: #fff;
-  background: rgba(20, 21, 19, .86);
-  border: 1px solid rgba(255, 255, 255, .8);
-  box-shadow: 0 4px 18px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .2);
-  -webkit-backdrop-filter: blur(10px) saturate(130%);
-  backdrop-filter: blur(10px) saturate(130%);
+  color: inherit;
+  background: transparent;
+  border: 1px solid transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
-.menu-toggle:hover { background: rgba(20, 21, 19, .98); }
+.menu-toggle:hover { background: transparent; }
 
-.menu-toggle span { background: #fff; }
+.menu-toggle span { background: currentColor; }
 
 .btn,
 .btn-primary,
