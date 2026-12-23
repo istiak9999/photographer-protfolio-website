@@ -1,152 +1,118 @@
 ﻿# Elias Vance Photography
 
-A polished, responsive photography portfolio for a fictional Portland-based photographer. Built with semantic HTML, CSS, and vanilla JavaScript, the site combines cinematic storytelling with practical interactive features: a full-screen hero, filterable portfolio, keyboard-accessible lightbox, journal reader, browser-local engagement data, and an interactive gear guide.
+A responsive photography portfolio for a fictional Portland-based photographer. The site uses semantic HTML, modern CSS, and framework-free JavaScript to present editorial work, an in-page journal, browser-local audience interactions, and an interactive equipment guide.
 
 ![Elias Vance Photography preview](preview.png)
 
-## Highlights
+## Features
 
-- Cinematic, auto-advancing hero slideshow with manual controls
-- Filterable landscape, portrait, urban, and wildlife portfolio
-- Accessible image lightbox with keyboard navigation
-- Photo likes and comments saved to browser `localStorage`
-- In-page journal reader and responsive mobile navigation
-- 14-item equipment catalog with presets and specification drawer
-- Scroll progress, reveal animations, counters, and reduced-motion support
+- Full-screen, auto-advancing hero with manual image controls
+- Filterable landscape, portrait, urban, and wildlife gallery
+- Keyboard-accessible lightbox with previous, next, and close controls
+- Photo likes and comments stored in browser `localStorage`
+- In-page journal articles and a responsive mobile tab bar
+- 14-item gear catalog with category filters and field-loadout presets
+- Specification drawer, scroll progress, reveal effects, counters, and reduced-motion support
 
-> **Demo content:** Elias Vance, the supporting copy, photography, awards, reviews, and gear details are sample portfolio content. Replace them and confirm permission to use every image before publishing.
+> **Demo content:** Elias Vance, biographies, awards, reviews, journal copy, and equipment data are fictional. Replace demo identity and content and verify permissions for every photograph before publishing.
 
 ## Pages
 
-### Portfolio
-
-`index.html` contains:
-
-- Animated full-screen hero slideshow
-- Landscape, portrait, urban, and wildlife filters
-- Keyboard-accessible gallery lightbox
-- Local photo likes and comments
-- Journal article reader
-- About, awards, reviews, and contact sections
-- Responsive desktop and mobile navigation
-- Scroll progress, reveal animations, counters, and reduced-motion support
-
-### Gear guide
-
-`gear.html` contains a 14-item equipment catalog covering cameras, lenses, film, tripods, meters, and bags. It includes category filters, field-loadout presets, and a specification drawer.
-
-## Technology
-
-| Area | Implementation |
-| --- | --- |
-| Structure | Semantic HTML5 |
-| Styling | Modern CSS, custom properties, Grid, Flexbox |
-| Behavior | Framework-free JavaScript (ES6+) |
-| Typography | Cormorant Garamond and DM Sans from Google Fonts |
-| Data | Browser `localStorage`; no database or backend required |
-| Tooling | No package manager, build step, or runtime dependency |
+- `index.html` - Portfolio, biography, awards, reviews, journal, and contact sections
+- `gear.html` - Camera equipment catalog, presets, filters, and specification details
 
 ## Run locally
 
-### Quick preview
-
-Open `index.html` in a modern browser. Using a local server is recommended for consistent asset loading and browser behavior.
-
-### Python HTTP server
+No installation or build step is required. Open `index.html` directly, or serve the project from a local HTTP server:
 
 ```powershell
 cd "d:\projects\web design and web\photographer protfolio website"
 python -m http.server 8000
 ```
 
-Then visit:
+Then open:
 
-- Portfolio: [http://localhost:8000/index.html](http://localhost:8000/index.html)
-- Gear guide: [http://localhost:8000/gear.html](http://localhost:8000/gear.html)
-
-You can also use the VS Code **Live Server** extension or serve the folder through any static hosting provider.
+- [Portfolio](http://localhost:8000/index.html)
+- [Gear guide](http://localhost:8000/gear.html)
 
 ## Project structure
 
 ```text
 .
-├── index.html       Portfolio page
-├── gear.html        Equipment guide
+├── index.html       Main portfolio and journal page
+├── gear.html        Interactive equipment guide
 ├── styles.css       Shared styles and responsive layouts
-├── script.js        Portfolio and homepage interactions
-├── animations.js    Shared reveal and motion effects
-├── interactions.js  Browser-local likes and comments
-├── gear.js          Gear filters and detail drawer
-├── preview.png      README preview
-├── LICENSE          MIT license
+├── script.js        Navigation, gallery, lightbox, and journal behavior
+├── interactions.js  Local likes and comments
+├── animations.js    Reveal effects and motion helpers
+├── gear.js          Gear database, filters, presets, and drawer
+├── preview.png      README preview image
+├── LICENSE
 └── assets/
-    └── images/      Hero, gallery, journal, and gear assets
+    └── images/      Photography and equipment assets
 ```
+
+## Technology
+
+- Semantic HTML5
+- CSS custom properties, Grid, Flexbox, and view transitions
+- Vanilla JavaScript ES6+
+- Cormorant Garamond and DM Sans via Google Fonts
+- Browser `localStorage`; no database or backend required
 
 ## Customize
 
 ### Gallery
 
-Gallery items are `.work-card` elements in `index.html`. Update each card's:
+Edit `.work-card` elements in `index.html`. Keep these values synchronized:
 
-- `data-category` category
-- `data-full` full-size image path
-- Thumbnail `src` and `alt` text
-- Title and location
+- `data-category` and filter button `data-filter`
+- `data-full` and the card thumbnail `src`
+- Image `alt`, title, location, and category text
 
-Filter buttons use matching `data-filter` values. A full card list is also necessary for lightbox navigation to remain accurate.
+The lightbox derives its navigation from the currently visible gallery cards.
 
 ### Hero and journal
 
-Hero slides are `<img class="hero-slide">` elements in `.hero-bg`. Keep each slide in the same order as its `.hero-dot` button.
+Update `.hero-slide` and `.hero-dot` elements together. Keep the image and button order aligned.
 
-Journal summaries are in `index.html`. Article bodies are stored in the `articles` object in `script.js`; each journal link's `data-article` value must match an article key.
+Journal summaries live in `index.html`. Full article content is stored in the `articles` object in `script.js`; each `data-article` value must match an article key.
 
 ### Gear
 
-Each gear card in `gear.html` has a `data-gear-id` value. Add or update the matching entry in `GEAR_DATA` in `gear.js`, then keep the card image, title, category, role, and specifications in sync.
+Each gear card in `gear.html` uses a `data-gear-id`. Update or add its matching entry in `GEAR_DATA` in `gear.js`, and keep the card's image, title, role, category, and specifications synchronized with that entry.
 
 ### Contact form
 
-The contact form currently contains a placeholder Formspree endpoint:
+The form in `index.html` currently uses this placeholder endpoint:
 
 ```text
 https://formspree.io/f/your-form-id
 ```
 
-Replace it with a valid endpoint or connect the form to a backend before deployment.
+Replace it with a valid form endpoint or connect the form to a backend before deployment.
+
+## Interaction storage
+
+Likes and comments are stored only in the visitor's browser. Clearing site data removes this state. The project does not transmit interactions to a server.
 
 ## Deployment
 
-This is a static website, so it can be deployed to GitHub Pages, Netlify, Vercel, Cloudflare Pages, or a traditional web host. Preserve the repository's relative asset paths and serve `index.html` as the site entry point.
+Deploy the folder to GitHub Pages, Netlify, Vercel, Cloudflare Pages, or a static web host. Preserve relative asset paths and use `index.html` as the entry point.
 
-Before deployment:
+Before publishing:
 
-1. Replace the demo identity and contact details.
-2. Confirm rights to every photograph and third-party asset.
-3. Replace the placeholder Formspree form endpoint.
-4. Test filters, dialogs, navigation, and storage in desktop and mobile browsers.
-
-## Interaction and storage
-
-- `script.js` handles navigation, filtering, the lightbox, journal reader, counters, and hero slideshow.
-- `animations.js` handles reveal and shared visual effects.
-- `interactions.js` stores photo likes and comments in `localStorage`. Data remains in the visitor's browser and is not sent to a database.
-- `gear.js` handles gear filtering, presets, and the specification drawer.
+1. Replace demo identity, biography, awards, reviews, and contact details.
+2. Confirm rights and attribution for all photography and assets.
+3. Replace the placeholder Formspree endpoint.
+4. Test navigation, filters, dialogs, forms, keyboard access, and local storage on desktop and mobile.
 
 ## Accessibility
 
-The project includes semantic landmarks, skip navigation, descriptive image alternatives, form labels, keyboard-operable controls, focus management, and ARIA state attributes. Test keyboard navigation and screen-reader behavior after content or markup changes.
-
-## Troubleshooting
-
-- Confirm asset paths and filename case if images do not load.
-- Keep card and script `data-*` values consistent.
-- Enable JavaScript for filters, dialogs, sliders, and local interactions.
-- Serve over HTTP for the most consistent browser behavior.
+The site includes semantic landmarks, skip navigation, descriptive image text, form labels, keyboard-operable controls, focus handling, and ARIA state attributes. Test keyboard navigation and screen-reader behavior after changing content or markup.
 
 ## License
 
 The source code is licensed under the MIT License. See [LICENSE](LICENSE).
 
-Review third-party font, photography, and asset licenses before reuse. Demo identities and images are not automatically cleared for commercial use.
+Review third-party font, photography, and asset licenses before reuse. Demo identities and sample content do not grant commercial usage rights.
