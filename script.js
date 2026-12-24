@@ -291,6 +291,45 @@
         <p>With digital, the picture arrives instantly and the judgement arrives with it. With film, there is a gap — a week, sometimes two — between the moment and the evidence. By the time the scans come back, I have forgotten what I expected. I can see what is actually there.</p>
         <blockquote>Film does not make a photograph better. It makes me slower, and slower is often the point.</blockquote>
       `
+    },
+    "alpine-light": {
+      title: "Waiting out the weather in the high country",
+      meta: "Field Notes · Nov 2025 · 4 min read",
+      image: "assets/images/alpine.jpg",
+      alt: "Distant alpine peaks beneath a changing sky",
+      body: `
+        <p>The forecast promised a clean western horizon. Instead, clouds gathered on the ridgeline and kept every summit hidden. It would have been easy to pack the camera away before the walk was finished.</p>
+        <h3>Stay for the change</h3>
+        <p>Mountain weather moves at a different speed than any plan. Sheltered behind a stand of stone pines, I watched the pressure in the sky shift from hour to hour until a narrow band of light appeared beneath the cloud.</p>
+        <p>The photograph lasted less than thirty seconds. The wait made it feel earned.</p>
+        <blockquote>A weather window is not a promise. It is an invitation to pay attention.</blockquote>
+      `
+    },
+    "after-rain": {
+      title: "After the rain, the world feels newly edited",
+      meta: "Observations · Oct 2025 · 3 min read",
+      image: "assets/images/after-rain.jpg",
+      alt: "Street and landscape details after a passing rain shower",
+      body: `
+        <p>Rain has a way of clearing both the sky and the frame. People disappear indoors, traffic slows, and surfaces begin holding onto the briefest bits of light.</p>
+        <h3>Look at the ground</h3>
+        <p>The most useful view after a storm is often below eye level. Wet pavements mirror signs, windows, leaves, and passing people. Small reflections can turn an ordinary path into a second composition.</p>
+        <p>I walk for the first fifteen minutes with my camera lowered. It changes the rhythm and keeps me from looking only for obvious subjects.</p>
+      `
+    },
+    "working-dark": {
+      title: "Learning to make a frame without adding light",
+      meta: "Low Light · Sep 2025 · 5 min read",
+      image: "assets/images/dark-coast.jpg",
+      alt: "Rocky coastline beneath a dark and atmospheric sky",
+      body: `
+        <p>At blue hour, the landscape is nearly gone. Rather than restore it with light, I try to understand what can still be described by silhouette, distance, and exposure.</p>
+        <h3>Protect the shadow</h3>
+        <p>The details we rescue in a dark frame are often less interesting than the quiet that remains. I expose for the brightest useful plane, let the foreground fall away, and trust the viewer to fill in the rest.</p>
+        <h3>Keep the horizon alive</h3>
+        <p>A straight, level horizon gives an image a clear point of contact. Once the sea and sky become close in tone, that small line of definition can carry the whole photograph.</p>
+        <blockquote>The darkest part of the frame should not always explain itself.</blockquote>
+      `
     }
   };
 
