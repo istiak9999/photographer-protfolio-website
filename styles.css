@@ -3808,20 +3808,20 @@ section { padding-block: clamp(4.5rem, 8vw, 7.5rem); }
 /* Modern editorial palette: softened blue and muted yellow. */
 :root {
   color-scheme: light;
-  --bg: #DEDCD3;
-  --bg-elevated: #E8E7DF;
+  --bg: #F6F4ED;
+  --bg-elevated: #FBFAF6;
   --fg: #101F40;
   --fg-soft: #25365A;
   --fg-muted: #5A718F;
   --accent: #B88A2A;
   --accent-hover: #A27622;
-  --line: #BCBBB1;
+  --line: #D8D6CC;
   --line-strong: #55709A;
-  --card-bg: #E8E7DF;
+  --card-bg: #FBFAF6;
   --overlay: rgba(15, 32, 67, .48);
   --overlay-strong: rgba(15, 32, 67, .80);
-  --glass-surface: rgba(232, 231, 223, .78);
-  --glass-surface-strong: rgba(232, 231, 223, .92);
+  --glass-surface: rgba(251, 250, 246, .78);
+  --glass-surface-strong: rgba(251, 250, 246, .92);
   --glass-edge: rgba(255, 255, 255, .60);
   --glass-shadow: 0 16px 42px rgba(15, 32, 67, .08), inset 0 1px 0 rgba(255, 255, 255, .60);
 }
@@ -3854,12 +3854,12 @@ body { background: var(--bg); color: var(--fg); }
 .filter-btn.is-active,
 .gear-filter-btn.is-active,
 .gear-preset-btn.is-active { color: var(--fg); }
-.about, .gear-hero { background: #E3E1D7; }
-.contact { background: #DEDCD3; }
+.about, .gear-hero { background: #EFEEE6; }
+.contact { background: #F6F4ED; }
 .journal-card, .gear-card { background: var(--card-bg); }
-.site-footer { background: #101F40; color: #DEDCD3; }
+.site-footer { background: #101F40; color: #F6F4ED; }
 .site-footer a:hover { color: #C8A95D; }
-.mobile-menu { background: rgba(222, 220, 211, .96); }
+.mobile-menu { background: rgba(246, 244, 237, .96); }
 .mobile-menu[aria-hidden="true"] { pointer-events: none; }
 .mobile-menu[aria-hidden="false"] { pointer-events: auto; }
 .mobile-menu.is-open .menu-inner {
